@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Compass,
   ExternalLink,
@@ -7,12 +8,14 @@ import {
   Play,
   ShoppingBag,
   Sparkles,
+  X,
 } from 'lucide-react';
 import { ARCHIVE_NODES, SITE_CONFIG } from '../data/archiveData';
 import { audioEngine } from '../utils/audio';
 import ArtifactVisual from './ArtifactVisual';
 
 export default function IndexView({ onExploreNodeInMap, onOpenTrailer, onSwitchToMap }) {
+  const [lightboxImage, setLightboxImage] = useState(null);
   const books = ARCHIVE_NODES.filter((n) => n.type === 'book');
   const relics = ARCHIVE_NODES.filter((n) => n.type === 'relic');
   const mediaNode = ARCHIVE_NODES.find((n) => n.type === 'media');
@@ -113,6 +116,39 @@ export default function IndexView({ onExploreNodeInMap, onOpenTrailer, onSwitchT
                           </p>
                         </div>
                       ))}
+                    </div>
+                  )}
+
+                  {book.gallery && book.gallery.length > 0 && (
+                    <div className="mt-5 border-t border-[#c5a059]/16 pt-4">
+                      <span className="mb-3 block text-[9px] font-medium tracking-[0.24em] text-[#c5a059] uppercase">
+                        Ilustraciones del volumen
+                      </span>
+                      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                        {book.gallery.map((item) => (
+                          <button
+                            key={item.src}
+                            type="button"
+                            onMouseEnter={() => audioEngine.playHover()}
+                            onClick={() => {
+                              audioEngine.playClick();
+                              setLightboxImage(item);
+                            }}
+                            className="group relative aspect-[4/4.5] cursor-pointer overflow-hidden border border-[#c5a059]/22 bg-[#0a0a0d] text-left transition-all hover:border-[#c5a059]/75"
+                          >
+                            <img
+                              src={item.src}
+                              alt={item.caption}
+                              className="h-full w-full object-cover opacity-88 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+                            />
+                            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070709] via-[#070709]/75 to-transparent px-1.5 pt-5 pb-1.5">
+                              <span className="block truncate text-[8px] tracking-[0.1em] text-[#e6e2d8]/90">
+                                {item.caption}
+                              </span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
 
@@ -334,6 +370,33 @@ export default function IndexView({ onExploreNodeInMap, onOpenTrailer, onSwitchT
           </section>
         )}
       </div>
+
+      {lightboxImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightboxImage(null)}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#040406]/92 p-4 backdrop-blur-md sm:p-8"
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxImage(null)}
+            className="absolute top-5 right-5 flex h-9 w-9 cursor-pointer items-center justify-center border border-[#c5a059]/35 bg-[#111115]/90 text-[#e6e2d8] hover:border-[#c5a059]"
+            aria-label="Cerrar imagen"
+          >
+            <X strokeWidth={1.4} className="h-4 w-4" />
+          </button>
+          <img
+            src={lightboxImage.src}
+            alt={lightboxImage.caption}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[82vh] max-w-[92vw] border border-[#c5a059]/30 bg-[#0b0b0e] object-contain shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
+          />
+          <p className="font-display mt-4 text-center text-xs tracking-[0.16em] text-[#c5a059] uppercase">
+            {lightboxImage.caption}
+          </p>
+        </div>
+      )}
     </main>
   );
 }

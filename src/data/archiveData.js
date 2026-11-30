@@ -52,7 +52,7 @@ export const ARCHIVE_NODES = [
     cover: '/images/anticuario-tenderete.jpg',
     coverPosition: '46% 48%',
     coverMotif: 'compass',
-    warning: 'ACCESO RESTRINGIDO — CLAÚSULA DE PERMANENCIA ACTIVA',
+    warning: 'ACCESO RESTRINGIDO — CLÁUSULA DE PERMANENCIA ACTIVA',
     synopsis:
       'En algún recodo que solo aparece cuando la necesidad o la ambición nublan el juicio, aguarda una singular tienda de antigüedades. Su propietario no vende simples objetos: entrega reliquias acompañadas de estrictas advertencias y contratos cuya letra pequeña se cobra siempre en carne, memoria o cordura.',
     excerpt:
@@ -60,7 +60,7 @@ export const ARCHIVE_NODES = [
     metadata: [
       { label: 'Naturaleza', value: 'Antología conectada de terror y misterio' },
       { label: 'Volúmenes', value: '2 obras catalogadas' },
-      { label: 'Reliquias activas', value: '4 expedientes abiertos' },
+      { label: 'Reliquias activas', value: '6 expedientes abiertos' },
       { label: 'Estado del archivo', value: 'En expansión' },
     ],
   },
@@ -85,6 +85,43 @@ export const ARCHIVE_NODES = [
     warning: 'ADVERTENCIA: NO ROMPER EL SELLO DEL CONTRATO',
     synopsis:
       'Una colección de relatos independientes pero tejidos por un hilo invisible: la inquietante tienda de antigüedades conocida como El Tenderete de las Reliquias. Quienes entran buscando consuelo, venganza o gloria descubren demasiado tarde que cada pieza exige obediencia absoluta a las reglas de su antiguo dueño.',
+    stories: [
+      {
+        part: 'I',
+        title: 'Sonidos de la Infancia',
+        summary:
+          'Samuel conserva un viejo osito de peluche de su niñez creyendo que el recuerdo lo protegerá, sin sospechar qué ecos despiertan cuando se apaga la luz.',
+        nodeId: 'reliquia-osito-samuel',
+      },
+      {
+        part: 'II',
+        title: 'Guardián del Pasado',
+        summary:
+          'David recibe una herencia inesperada ligada a una antigua figurilla alada cuyo protector implacable no admite transgresiones ni olvido.',
+        nodeId: 'reliquia-guardian-pasado',
+      },
+      {
+        part: 'III',
+        title: 'El Arte de Llorar',
+        summary:
+          'Izan, un pintor consumido por la ambición, queda atrapado ante un cuadro insólito cuya mirada desde el lienzo difumina la frontera entre obra y creador.',
+        nodeId: 'reliquia-cuadro-izan',
+      },
+    ],
+    gallery: [
+      {
+        src: '/images/ilustracion-sonidos-infancia.jpg',
+        caption: 'I. Sonidos de la Infancia',
+      },
+      {
+        src: '/images/ilustracion-guardian-pasado.jpg',
+        caption: 'II. Guardián del Pasado',
+      },
+      {
+        src: '/images/ilustracion-arte-llorar.jpg',
+        caption: 'III. El Arte de Llorar',
+      },
+    ],
     excerpt:
       '«Hay herencias que nadie reclama, cuadros que observan desde la penumbra y recuerdos de la infancia que nunca debieron despertar.»',
     metadata: [
@@ -192,39 +229,66 @@ export const ARCHIVE_NODES = [
   {
     id: 'reliquia-osito-samuel',
     type: 'relic',
-    code: 'REL-014 // PIEZA CATALOGADA',
-    title: 'El Osito de Samuel',
-    shortLabel: 'El Osito de Samuel',
-    subtitle: 'Reliquia de infancia · Vínculo afectivo anómalo',
+    code: 'REL-014 // PARTE I',
+    title: 'Sonidos de la Infancia',
+    shortLabel: 'Sonidos de la Infancia',
+    subtitle: 'Reliquia: El osito de peluche · Samuel',
     bookId: 'libro-tenderete',
     bookTitle: 'Relatos Oscuros del Tenderete de las Reliquias',
-    x: 420,
-    y: 350,
-    cover: null,
+    x: 425,
+    y: 320,
+    cover: '/images/ilustracion-sonidos-infancia.jpg',
+    coverPosition: '50% 36%',
     coverMotif: 'thread',
     warning: 'NO DEJAR A SOLAS EN LA HABITACIÓN',
     synopsis:
-      'Un viejo peluche desgastado por los años, con un botón cosido a destiempo donde debería brillar el ojo izquierdo. Samuel creyó que conservar un fragmento de su niñez lo protegería de la soledad, pero las costuras guardan promesas que no prescriben al crecer.',
+      'Un viejo peluche desgastado por los años, con un botón cosido a destiempo donde debería brillar el ojo izquierdo. Samuel creyó que conservar un fragmento de su niñez lo protegería de la soledad, pero las costuras guardan ecos que no prescriben al crecer.',
     excerpt:
       '«Cuando apagó la lámpara de la mesilla, juró haber escuchado un leve crujido de felpa vieja arrastrándose sobre la madera. A la mañana siguiente, el oso ya no miraba hacia la ventana, sino hacia su almohada.»',
     metadata: [
       { label: 'Aparece en', value: 'Relatos Oscuros del Tenderete de las Reliquias' },
+      { label: 'Objeto', value: 'Osito de peluche' },
       { label: 'Sujeto vinculado', value: 'Samuel' },
-      { label: 'Nivel de riesgo', value: 'Alto — Apego parasitario' },
+    ],
+  },
+  {
+    id: 'reliquia-guardian-pasado',
+    type: 'relic',
+    code: 'REL-021 // PARTE II',
+    title: 'Guardián del Pasado',
+    shortLabel: 'Guardián del Pasado',
+    subtitle: 'Reliquia: Figurilla alada · David',
+    bookId: 'libro-tenderete',
+    bookTitle: 'Relatos Oscuros del Tenderete de las Reliquias',
+    x: 365,
+    y: 540,
+    cover: '/images/ilustracion-guardian-pasado.jpg',
+    coverPosition: '50% 54%',
+    coverMotif: 'compass',
+    warning: 'NO ALTERAR EL ALTAR DE CUSTODIA',
+    synopsis:
+      'Una enigmática estatuilla ancestral recibida por David como parte de una herencia inesperada. Bajo su quietud de piedra descansa un guardián implacable que vela por una deuda antigua que nadie debería despertar.',
+    excerpt:
+      '«Algunas herencias no se reciben en propiedad: simplemente te convierten en el siguiente custodio de una sombra milenaria.»',
+    metadata: [
+      { label: 'Aparece en', value: 'Relatos Oscuros del Tenderete de las Reliquias' },
+      { label: 'Objeto', value: 'Estatuilla alada ancestral' },
+      { label: 'Sujeto vinculado', value: 'David' },
     ],
   },
   {
     id: 'reliquia-cuadro-izan',
     type: 'relic',
-    code: 'REL-027 // LIENZO SELLADO',
-    title: 'El Cuadro de Izan',
-    shortLabel: 'El Cuadro de Izan',
-    subtitle: 'Óleo sin firma · Pigmento de origen indeterminado',
+    code: 'REL-027 // PARTE III',
+    title: 'El Arte de Llorar',
+    shortLabel: 'El Arte de Llorar',
+    subtitle: 'Reliquia: Óleo sin firma · Izan',
     bookId: 'libro-tenderete',
     bookTitle: 'Relatos Oscuros del Tenderete de las Reliquias',
     x: 455,
-    y: 720,
-    cover: null,
+    y: 765,
+    cover: '/images/ilustracion-arte-llorar.jpg',
+    coverPosition: '50% 42%',
     coverMotif: 'frame',
     warning: 'EVITAR CONTEMPLACIÓN PROLONGADA',
     synopsis:
@@ -233,8 +297,8 @@ export const ARCHIVE_NODES = [
       '«Cada noche la pincelada cambiaba de lugar un milímetro imperceptible. No era la pintura lo que se secaba en el estudio, sino la frontera entre el retratado y quien sostenía el pincel.»',
     metadata: [
       { label: 'Aparece en', value: 'Relatos Oscuros del Tenderete de las Reliquias' },
+      { label: 'Objeto', value: 'Lienzo sobre caballete' },
       { label: 'Sujeto vinculado', value: 'Izan' },
-      { label: 'Nivel de riesgo', value: 'Crítico — Distorsión perceptiva' },
     ],
   },
   {
@@ -406,6 +470,7 @@ export const ARCHIVE_CONNECTIONS = [
 
   // Libro I <-> Reliquias
   { from: 'libro-tenderete', to: 'reliquia-osito-samuel', primary: false },
+  { from: 'libro-tenderete', to: 'reliquia-guardian-pasado', primary: false },
   { from: 'libro-tenderete', to: 'reliquia-cuadro-izan', primary: false },
 
   // Libro II <-> Reliquias

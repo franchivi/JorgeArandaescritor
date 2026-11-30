@@ -185,6 +185,45 @@ export default function DossierPanel({
           {node.synopsis}
         </p>
 
+        {/* Relatos / Partes de la obra */}
+        {node.stories && node.stories.length > 0 && (
+          <div className="space-y-3 border-t border-[#c5a059]/15 pt-5">
+            <h3 className="text-[10px] font-medium tracking-[0.26em] text-[#c5a059] uppercase">
+              Relatos incluidos en este volumen
+            </h3>
+            <div className="space-y-3">
+              {node.stories.map((story) => (
+                <div
+                  key={story.title}
+                  className="border border-[#c5a059]/16 bg-[#0a0a0d]/80 p-4 transition-colors hover:border-[#c5a059]/40"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="font-display text-sm tracking-[0.07em] text-[#c5a059]">
+                      <span className="mr-2 text-[10px] text-[#8a8880]">{story.part}.</span>
+                      {story.title}
+                    </h4>
+                    {story.nodeId && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          audioEngine.playClick();
+                          onSelectNode(story.nodeId);
+                        }}
+                        className="shrink-0 cursor-pointer text-[9px] tracking-[0.2em] text-[#8a8880] uppercase transition-colors hover:text-[#c5a059]"
+                      >
+                        Ver nodo →
+                      </button>
+                    )}
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed font-light text-[#e6e2d8]/78">
+                    {story.summary}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Referencia al libro (si es una reliquia) */}
         {node.type === 'relic' && node.bookId && (
           <div className="border border-[#c5a059]/25 bg-[#0a0a0d]/80 p-4">

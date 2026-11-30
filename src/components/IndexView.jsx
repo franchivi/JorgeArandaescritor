@@ -98,6 +98,24 @@ export default function IndexView({ onExploreNodeInMap, onOpenTrailer, onSwitchT
                     {book.synopsis}
                   </p>
 
+                  {book.stories && book.stories.length > 0 && (
+                    <div className="mt-5 space-y-3 border-t border-[#c5a059]/16 pt-4">
+                      {book.stories.map((story) => (
+                        <div
+                          key={story.title}
+                          className="border-l border-[#c5a059]/35 pl-3.5"
+                        >
+                          <h4 className="font-display text-xs tracking-[0.09em] text-[#c5a059] uppercase">
+                            {story.part}. {story.title}
+                          </h4>
+                          <p className="mt-1 text-xs leading-relaxed font-light text-[#e6e2d8]/75">
+                            {story.summary}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
                   {/* Botones de Compra + Ver en Mapa */}
                   <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
                     {book.purchaseLinks?.[0] && (

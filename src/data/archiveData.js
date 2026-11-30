@@ -121,7 +121,30 @@ export const ARCHIVE_NODES = [
     badge: 'NUEVA ENTREGA',
     warning: 'OBJETOS NO RECLAMADOS BAJO CUSTODIA',
     synopsis:
-      'El tenderete de las reliquias vuelve a abrir sus puertas. De nuevo el trato de nuestros protagonistas con el anticuario no les dejará indiferentes. Esta vez, intentarán recuperar objetos que una vez tuvieron en su poder. El anhelo junto al recuerdo podrían ser un gran aliado para ellos.\n\nEl padre de Samanta desapareció hace ya dos años, dejándole como recuerdo un cazador de sueños. Ese objeto y sus plumas le darán pistas de hacia dónde se encuentra su paradero.\n\nUn viejo reloj de pulsera tendrá que ver con la investigación sobre bucles temporales del doctor Mikael Coleman, profesor de física de una prestigiosa universidad al sur de Inglaterra. Su obsesión por atrapar el tiempo cruzará todas las fronteras de la cordura arrastrando a su familia y a su alumno más aventajado, Will.\n\nPor último, Saúl, un exmilitar que estuvo en primera línea de fuego, hará frente a las constantes advertencias de su padre. Algo se cuece en el asilo donde vive y, gracias a una linterna que le regala a Leo, su hijo, por su cumpleaños, descubrirá quién es la sombra que se oculta tras la persona.',
+      'El tenderete de las reliquias vuelve a abrir sus puertas. De nuevo el trato de nuestros protagonistas con el anticuario no les dejará indiferentes. Esta vez, intentarán recuperar objetos que una vez tuvieron en su poder. El anhelo junto al recuerdo podrían ser un gran aliado para ellos.',
+    stories: [
+      {
+        part: 'I',
+        title: 'El secuestrador de Sueños',
+        summary:
+          'El padre de Samanta desapareció hace ya dos años, dejándole como recuerdo un cazador de sueños. Ese objeto y sus plumas le darán pistas de hacia dónde se encuentra su paradero.',
+        nodeId: 'reliquia-cazador-suenos',
+      },
+      {
+        part: 'II',
+        title: 'Defectos Temporales',
+        summary:
+          'Un viejo reloj de pulsera tendrá que ver con la investigación sobre bucles temporales del doctor Mikael Coleman, profesor de física de una prestigiosa universidad al sur de Inglaterra. Su obsesión por atrapar el tiempo cruzará todas las fronteras de la cordura arrastrando a su familia y a su alumno más aventajado, Will.',
+        nodeId: 'reliquia-reloj-coleman',
+      },
+      {
+        part: 'III',
+        title: 'El que ríe entre las sombras',
+        summary:
+          'Por último, Saúl, un exmilitar que estuvo en primera línea de fuego, hará frente a las constantes advertencias de su padre. Algo se cuece en el asilo donde vive y, gracias a una linterna que le regala a Leo, su hijo, por su cumpleaños, descubrirá quién es la sombra que se oculta tras la persona.',
+        nodeId: 'reliquia-linterna-leo',
+      },
+    ],
     excerpt:
       '«El tenderete de las reliquias vuelve a abrir sus puertas. Esta vez, intentarán recuperar objetos que una vez tuvieron en su poder.»',
     metadata: [
@@ -198,10 +221,10 @@ export const ARCHIVE_NODES = [
   {
     id: 'reliquia-cazador-suenos',
     type: 'relic',
-    code: 'REL-041 // SECCIÓN EXTRV.',
-    title: 'El Cazador de Sueños',
-    shortLabel: 'El Cazador de Sueños',
-    subtitle: 'Plumas y cuerda trenzada · Recuerdo de Samanta',
+    code: 'REL-041 // PARTE I',
+    title: 'El secuestrador de Sueños',
+    shortLabel: 'El secuestrador de Sueños',
+    subtitle: 'Reliquia: Cazador de sueños · Samanta',
     bookId: 'libro-objetos-perdidos',
     bookTitle: 'Relatos Oscuros: Sección de Objetos Perdidos',
     x: 1770,
@@ -210,22 +233,22 @@ export const ARCHIVE_NODES = [
     coverMotif: 'thread',
     warning: 'SEGUIR LAS PLUMAS BAJO PROPIA RESPONSABILIDAD',
     synopsis:
-      'El padre de Samanta desapareció hace dos años, dejándole como único recuerdo este cazador de sueños. Entre sus hilos y plumas se ocultan señales inquietantes que apuntan hacia su verdadero paradero.',
+      'El padre de Samanta desapareció hace ya dos años, dejándole como recuerdo un cazador de sueños. Ese objeto y sus plumas le darán pistas de hacia dónde se encuentra su paradero.',
     excerpt:
       '«El anhelo junto al recuerdo podrían ser un gran aliado… pero cada pluma señala un lugar al que quizá nadie debería regresar.»',
     metadata: [
       { label: 'Aparece en', value: 'Relatos Oscuros: Sección de Objetos Perdidos' },
+      { label: 'Objeto', value: 'Cazador de sueños' },
       { label: 'Sujeto vinculado', value: 'Samanta' },
-      { label: 'Nivel de riesgo', value: 'Severo — Rastro onírico' },
     ],
   },
   {
     id: 'reliquia-reloj-coleman',
     type: 'relic',
-    code: 'REL-053 // SECCIÓN EXTRV.',
-    title: 'El Viejo Reloj de Pulsera',
-    shortLabel: 'El Reloj de Pulsera',
-    subtitle: 'Maquinaria alterada · Expediente Coleman',
+    code: 'REL-053 // PARTE II',
+    title: 'Defectos Temporales',
+    shortLabel: 'Defectos Temporales',
+    subtitle: 'Reliquia: Viejo reloj de pulsera · Dr. Mikael Coleman',
     bookId: 'libro-objetos-perdidos',
     bookTitle: 'Relatos Oscuros: Sección de Objetos Perdidos',
     x: 1835,
@@ -234,22 +257,22 @@ export const ARCHIVE_NODES = [
     coverMotif: 'clock',
     warning: 'ANOMALÍA DE BUCLE TEMPORAL ACTIVA',
     synopsis:
-      'Vinculado a la obsesiva investigación sobre bucles temporales del doctor Mikael Coleman, profesor de física al sur de Inglaterra. Su intento por atrapar el tiempo cruzará todas las fronteras de la cordura arrastrando a su familia y a su alumno más aventajado, Will.',
+      'Un viejo reloj de pulsera tendrá que ver con la investigación sobre bucles temporales del doctor Mikael Coleman, profesor de física de una prestigiosa universidad al sur de Inglaterra. Su obsesión por atrapar el tiempo cruzará todas las fronteras de la cordura arrastrando a su familia y a su alumno más aventajado, Will.',
     excerpt:
       '«Cuando intentas detener el tiempo con tus propias manos, el reloj empieza a cobrarse los minutos en cordura.»',
     metadata: [
       { label: 'Aparece en', value: 'Relatos Oscuros: Sección de Objetos Perdidos' },
+      { label: 'Objeto', value: 'Viejo reloj de pulsera' },
       { label: 'Sujetos vinculados', value: 'Dr. Mikael Coleman y Will' },
-      { label: 'Nivel de riesgo', value: 'Crítico — Bucle temporal' },
     ],
   },
   {
     id: 'reliquia-linterna-leo',
     type: 'relic',
-    code: 'REL-068 // SECCIÓN EXTRV.',
-    title: 'La Linterna de Leo',
-    shortLabel: 'La Linterna de Leo',
-    subtitle: 'Haz de luz anómalo · Regalo de cumpleaños',
+    code: 'REL-068 // PARTE III',
+    title: 'El que ríe entre las sombras',
+    shortLabel: 'El que ríe entre las sombras',
+    subtitle: 'Reliquia: Linterna de Leo · Saúl',
     bookId: 'libro-objetos-perdidos',
     bookTitle: 'Relatos Oscuros: Sección de Objetos Perdidos',
     x: 1745,
@@ -258,13 +281,13 @@ export const ARCHIVE_NODES = [
     coverMotif: 'lantern',
     warning: 'NO ENFOCAR DIRECTAMENTE A LAS SOMBRAS DEL ASILO',
     synopsis:
-      'Un regalo de cumpleaños para el pequeño Leo que termina en manos de su padre, Saúl, un exmilitar acostumbrado a la primera línea de fuego. Su haz revelará lo que realmente se cuece en el asilo donde vive su padre y quién es la sombra que se oculta tras la persona.',
+      'Por último, Saúl, un exmilitar que estuvo en primera línea de fuego, hará frente a las constantes advertencias de su padre. Algo se cuece en el asilo donde vive y, gracias a una linterna que le regala a Leo, su hijo, por su cumpleaños, descubrirá quién es la sombra que se oculta tras la persona.',
     excerpt:
       '«Algunas sombras no huyen cuando enciendes la luz; simplemente dejan de fingir que son humanas.»',
     metadata: [
       { label: 'Aparece en', value: 'Relatos Oscuros: Sección de Objetos Perdidos' },
+      { label: 'Objeto', value: 'Linterna de cumpleaños' },
       { label: 'Sujetos vinculados', value: 'Saúl y Leo' },
-      { label: 'Nivel de riesgo', value: 'Alto — Revelación espectral' },
     ],
   },
 

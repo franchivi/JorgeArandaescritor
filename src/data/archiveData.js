@@ -38,17 +38,17 @@ export const MAP_CONFIG = {
 
 export const ARCHIVE_NODES = [
   // =========================================================================
-  // 1. NODO CENTRAL (HUB)
+  // 1. UNIVERSO (EL TENDERETE)
   // =========================================================================
   {
     id: 'tenderete-hub',
     type: 'hub',
-    code: 'EXP-000 // NÚCLEO',
+    code: 'EXP-000 // UNIVERSO',
     title: 'El Tenderete de las Reliquias',
     shortLabel: 'El Tenderete de las Reliquias',
     subtitle: 'El Universo Literario de Jorge Aranda',
-    x: 1100,
-    y: 700,
+    x: 1365,
+    y: 1015,
     cover: null,
     coverMotif: 'compass',
     warning: 'ACCESO RESTRINGIDO — CLAÚSULA DE PERMANENCIA ACTIVA',
@@ -293,17 +293,18 @@ export const ARCHIVE_NODES = [
   },
 
   // =========================================================================
-  // 5. NODO AUTOR (JORGE ARANDA)
+  // 5. NODO CENTRAL — AUTOR (JORGE ARANDA)
   // =========================================================================
   {
     id: 'autor-jorge-aranda',
     type: 'author',
+    isCenter: true,
     code: 'AUT-001 // ARCHIVISTA',
     title: 'Jorge Aranda',
     shortLabel: 'Jorge Aranda',
     subtitle: 'Escritor de terror, misterio y fantasía oscura',
-    x: 1365,
-    y: 1015,
+    x: 1100,
+    y: 700,
     cover: '/images/jorge-aranda.jpg',
     coverPosition: '50% 24%',
     coverMotif: 'author',
@@ -328,13 +329,11 @@ export const ARCHIVE_NODES = [
 ];
 
 export const ARCHIVE_CONNECTIONS = [
-  // Núcleo <-> Libros
-  { from: 'tenderete-hub', to: 'libro-tenderete', primary: true },
-  { from: 'tenderete-hub', to: 'libro-objetos-perdidos', primary: true },
-
-  // Núcleo <-> Multimedia y Autor
-  { from: 'tenderete-hub', to: 'media-booktrailers', primary: true },
-  { from: 'tenderete-hub', to: 'autor-jorge-aranda', primary: true },
+  // Autor (Centro) <-> Libros, Universo y Proyección
+  { from: 'autor-jorge-aranda', to: 'libro-tenderete', primary: true },
+  { from: 'autor-jorge-aranda', to: 'libro-objetos-perdidos', primary: true },
+  { from: 'autor-jorge-aranda', to: 'media-booktrailers', primary: true },
+  { from: 'autor-jorge-aranda', to: 'tenderete-hub', primary: true },
 
   // Libro I <-> Reliquias
   { from: 'libro-tenderete', to: 'reliquia-osito-samuel', primary: false },
@@ -346,8 +345,8 @@ export const ARCHIVE_CONNECTIONS = [
 
   // Hilos sutiles transversales (estilo dark.netflix.io)
   { from: 'libro-tenderete', to: 'media-booktrailers', subtle: true },
-  { from: 'libro-objetos-perdidos', to: 'autor-jorge-aranda', subtle: true },
-  { from: 'media-booktrailers', to: 'autor-jorge-aranda', subtle: true },
+  { from: 'libro-objetos-perdidos', to: 'tenderete-hub', subtle: true },
+  { from: 'media-booktrailers', to: 'tenderete-hub', subtle: true },
 ];
 
 export function getNodeById(id) {

@@ -35,7 +35,7 @@ const NODE_ICONS = {
 };
 
 const NODE_TYPE_LABELS = {
-  hub: 'NÚCLEO',
+  hub: 'UNIVERSO',
   book: 'LIBRO',
   relic: 'RELIQUIA',
   media: 'PROYECCIÓN',
@@ -442,12 +442,12 @@ const SpatialMap = forwardRef(function SpatialMap(
           const isSelected = selectedNodeId === node.id;
           const isHovered = hoveredNodeId === node.id;
           const isRelated = !activeFocusId || relatedNodeIds.has(node.id);
-          const isHub = node.type === 'hub';
+          const isHub = Boolean(node.isCenter);
           const isBook = node.type === 'book';
           const isRelic = node.type === 'relic';
 
           const sizeClasses = isHub
-            ? 'h-24 w-24'
+            ? 'h-28 w-28'
             : isBook
               ? 'h-18 w-18'
               : isRelic

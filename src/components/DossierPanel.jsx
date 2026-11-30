@@ -181,7 +181,9 @@ export default function DossierPanel({
         )}
 
         {/* Sinopsis / Descripción */}
-        <p className="text-sm leading-relaxed font-light text-[#e6e2d8]/80">{node.synopsis}</p>
+        <p className="whitespace-pre-line text-sm leading-relaxed font-light text-[#e6e2d8]/80">
+          {node.synopsis}
+        </p>
 
         {/* Referencia al libro (si es una reliquia) */}
         {node.type === 'relic' && node.bookId && (

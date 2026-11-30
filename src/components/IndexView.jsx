@@ -94,7 +94,7 @@ export default function IndexView({ onExploreNodeInMap, onOpenTrailer, onSwitchT
                   <p className="font-editorial mt-3 border-l border-[#c5a059]/45 pl-3.5 text-base italic text-[#e6e2d8]/85">
                     {book.excerpt}
                   </p>
-                  <p className="mt-4 flex-1 text-sm leading-relaxed font-light text-[#e6e2d8]/75">
+                  <p className="mt-4 flex-1 whitespace-pre-line text-sm leading-relaxed font-light text-[#e6e2d8]/75">
                     {book.synopsis}
                   </p>
 

@@ -100,9 +100,12 @@ export default function TrailerModal({ trailer, onClose }) {
           ) : hasLocal ? (
             <video
               src={trailer.localVideoUrl}
+              poster={trailer.poster}
               controls
               autoPlay
-              className="h-full w-full object-contain"
+              playsInline
+              preload="metadata"
+              className="h-full w-full bg-[#070709] object-contain"
             />
           ) : (
             <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden px-6 text-center">

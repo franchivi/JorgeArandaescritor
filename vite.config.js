@@ -4,6 +4,11 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    watch: {
+      ignored: ['**/imagenes/**', '**/public/videos/**'],
+    },
+  },
   build: {
     rollupOptions: {
       output: {

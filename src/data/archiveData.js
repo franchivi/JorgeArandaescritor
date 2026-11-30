@@ -270,23 +270,23 @@ export const ARCHIVE_NODES = [
       {
         id: 'trailer-tenderete',
         title: 'Booktrailer — Relatos Oscuros del Tenderete de las Reliquias',
-        duration: '01:18',
+        duration: 'BOOKTRAILER I',
         description:
           'Un vistazo a las sombras tras el mostrador del Tenderete y a los contratos que nadie debería firmar a la ligera.',
-        // Sustituye embedUrl por el enlace real de YouTube/Vimeo (ej. 'https://www.youtube.com/embed/TU_ID')
-        // o usa localVideoUrl: '/videos/trailer-tenderete.mp4'
         embedUrl: '',
-        localVideoUrl: '',
+        localVideoUrl: '/videos/trailer-tenderete.mp4',
+        poster: '/images/portada-tenderete.jpg',
         bookId: 'libro-tenderete',
       },
       {
         id: 'trailer-objetos-perdidos',
-        title: 'Teaser — Sección de Objetos Perdidos',
-        duration: '00:54',
+        title: 'Booktrailer — Sección de Objetos Perdidos',
+        duration: 'BOOKTRAILER II',
         description:
           'Aquello que crees haber extraviado sigue aguardando en la oscuridad a que pronuncies su nombre.',
         embedUrl: '',
-        localVideoUrl: '',
+        localVideoUrl: '/videos/trailer-objetos-perdidos.mp4',
+        poster: '/images/portada-objetos-perdidos.jpg',
         bookId: 'libro-objetos-perdidos',
       },
     ],

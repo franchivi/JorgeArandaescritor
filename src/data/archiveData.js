@@ -1,0 +1,364 @@
+/**
+ * ARCHIVO CENTRAL DE CONTENIDO — JORGE ARANDA
+ * ============================================
+ * Edita este archivo para actualizar libros, reliquias, enlaces de compra,
+ * booktrailers, coordenadas del mapa o biografía sin tocar los componentes.
+ *
+ * Para usar imágenes reales:
+ * 1. Coloca tus archivos en `public/images/` (ej. `public/images/portada-tenderete.jpg`).
+ * 2. Sustituye `cover: null` por `cover: '/images/portada-tenderete.jpg'`.
+ *
+ * Para usar tu propio audio ambiental:
+ * 1. Coloca el archivo en `public/audio/ambient.mp3`.
+ * 2. Cambia `SITE_CONFIG.audio.customAmbientUrl` a `'/audio/ambient.mp3'`.
+ */
+
+export const SITE_CONFIG = {
+  authorName: 'JORGE ARANDA',
+  subtitle: 'Relatos Oscuros y Archivo de Reliquias',
+  tagline: 'Todo objeto guarda una deuda. Toda cláusula exige ser cumplida.',
+  instagramUrl: 'https://www.instagram.com/jorgearanda_escritor/',
+  contactEmail: 'contacto@jorgearandaescritor.com',
+  audio: {
+    // Cambia a '/audio/ambient.mp3' cuando añadas tu pista propia en public/audio/
+    customAmbientUrl: null,
+    ambientVolume: 0.28,
+  },
+};
+
+export const MAP_CONFIG = {
+  width: 2200,
+  height: 1400,
+  centerX: 1100,
+  centerY: 700,
+  minZoom: 0.52,
+  maxZoom: 1.75,
+  initialZoom: 0.92,
+};
+
+export const ARCHIVE_NODES = [
+  // =========================================================================
+  // 1. NODO CENTRAL (HUB)
+  // =========================================================================
+  {
+    id: 'tenderete-hub',
+    type: 'hub',
+    code: 'EXP-000 // NÚCLEO',
+    title: 'El Tenderete de las Reliquias',
+    shortLabel: 'El Tenderete de las Reliquias',
+    subtitle: 'El Universo Literario de Jorge Aranda',
+    x: 1100,
+    y: 700,
+    cover: null,
+    coverMotif: 'compass',
+    warning: 'ACCESO RESTRINGIDO — CLAÚSULA DE PERMANENCIA ACTIVA',
+    synopsis:
+      'En algún recodo que solo aparece cuando la necesidad o la ambición nublan el juicio, aguarda una singular tienda de antigüedades. Su propietario no vende simples objetos: entrega reliquias acompañadas de estrictas advertencias y contratos cuya letra pequeña se cobra siempre en carne, memoria o cordura.',
+    excerpt:
+      '«El tendero no suele repetir sus normas dos veces. Si cruzas el umbral y aceptas el trato, el objeto ya te pertenece… aunque pronto descubrirás que la posesión funciona en ambos sentidos.»',
+    metadata: [
+      { label: 'Naturaleza', value: 'Antología conectada de terror y misterio' },
+      { label: 'Volúmenes', value: '2 obras catalogadas' },
+      { label: 'Reliquias activas', value: '4 expedientes abiertos' },
+      { label: 'Estado del archivo', value: 'En expansión' },
+    ],
+  },
+
+  // =========================================================================
+  // 2. NODOS DE LIBROS
+  // =========================================================================
+  {
+    id: 'libro-tenderete',
+    type: 'book',
+    code: 'LIB-001 // VOLUMEN I',
+    title: 'Relatos Oscuros del Tenderete de las Reliquias',
+    shortLabel: 'Relatos Oscuros del Tenderete',
+    subtitle: 'Primera antología del universo del Tenderete',
+    x: 740,
+    y: 500,
+    cover: '/images/portada-tenderete.jpg',
+    coverPosition: '50% 48%',
+    coverMotif: 'lantern',
+    year: 'Volumen I',
+    badge: 'OBRA PRINCIPAL',
+    warning: 'ADVERTENCIA: NO ROMPER EL SELLO DEL CONTRATO',
+    synopsis:
+      'Una colección de relatos independientes pero tejidos por un hilo invisible: la inquietante tienda de antigüedades conocida como El Tenderete de las Reliquias. Quienes entran buscando consuelo, venganza o gloria descubren demasiado tarde que cada pieza exige obediencia absoluta a las reglas de su antiguo dueño.',
+    excerpt:
+      '«Hay herencias que nadie reclama, cuadros que observan desde la penumbra y recuerdos de la infancia que nunca debieron despertar.»',
+    metadata: [
+      { label: 'Género', value: 'Terror / Misterio / Fantasía Oscura' },
+      { label: 'Formato', value: 'Tapa blanda y Edición Digital' },
+      { label: 'Conexión', value: 'Origen de la saga del Tenderete' },
+      { label: 'Editorial / Sello', value: 'Edición Independiente' },
+    ],
+    purchaseLinks: [
+      {
+        label: 'Comprar en Amazon',
+        url: 'https://www.amazon.es/s?k=Jorge+Aranda+Relatos+Oscuros+del+Tenderete+de+las+Reliquias',
+        primary: true,
+      },
+      {
+        label: 'Edición impresa / Lulu',
+        url: 'https://www.lulu.com/search?q=Relatos+oscuros+del+tenderete+de+las+reliquias',
+        primary: false,
+      },
+    ],
+  },
+  {
+    id: 'libro-objetos-perdidos',
+    type: 'book',
+    code: 'LIB-002 // VOLUMEN II',
+    title: 'Relatos Oscuros: Sección de Objetos Perdidos',
+    shortLabel: 'Sección de Objetos Perdidos',
+    subtitle: 'Nuevos expedientes de terror y extravío',
+    x: 1460,
+    y: 500,
+    cover: '/images/portada-objetos-perdidos.jpg',
+    coverPosition: '50% 48%',
+    coverMotif: 'key',
+    year: 'Volumen II',
+    badge: 'NUEVA ENTREGA',
+    warning: 'OBJETOS NO RECLAMADOS BAJO CUSTODIA',
+    synopsis:
+      'No todo lo que se pierde desaparece para siempre; algunas cosas esperan pacientemente en un sótano polvoriento a que alguien cometa el error de reclamarlas. Esta nueva antología reúne historias de terror psicológico y sobrenatural en torno a pertenencias extraviadas que arrastran consigo la sombra de sus antiguos dueños.',
+    excerpt:
+      '«En la Sección de Objetos Perdidos cada etiqueta guarda una fecha, un lugar y un silencio que nadie se atreve a interrumpir después de medianoche.»',
+    metadata: [
+      { label: 'Género', value: 'Terror Psicológico / Relato Oscuro' },
+      { label: 'Formato', value: 'Tapa blanda y Edición Digital' },
+      { label: 'Universo', value: 'Archivo Relatos Oscuros' },
+      { label: 'Disponibilidad', value: 'Disponible para pedido' },
+    ],
+    purchaseLinks: [
+      {
+        label: 'Comprar en Amazon',
+        url: 'https://www.amazon.es/s?k=Jorge+Aranda+Relatos+Oscuros+Seccion+de+Objetos+Perdidos',
+        primary: true,
+      },
+      {
+        label: 'Consultar disponibilidad',
+        url: 'https://www.instagram.com/jorgearanda_escritor/',
+        primary: false,
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 3. SUB-NODOS DE RELIQUIAS / RELATOS
+  // =========================================================================
+  {
+    id: 'reliquia-osito-samuel',
+    type: 'relic',
+    code: 'REL-014 // PIEZA CATALOGADA',
+    title: 'El Osito de Samuel',
+    shortLabel: 'El Osito de Samuel',
+    subtitle: 'Reliquia de infancia · Vínculo afectivo anómalo',
+    bookId: 'libro-tenderete',
+    bookTitle: 'Relatos Oscuros del Tenderete de las Reliquias',
+    x: 420,
+    y: 350,
+    cover: null,
+    coverMotif: 'thread',
+    warning: 'NO DEJAR A SOLAS EN LA HABITACIÓN',
+    synopsis:
+      'Un viejo peluche desgastado por los años, con un botón cosido a destiempo donde debería brillar el ojo izquierdo. Samuel creyó que conservar un fragmento de su niñez lo protegería de la soledad, pero las costuras guardan promesas que no prescriben al crecer.',
+    excerpt:
+      '«Cuando apagó la lámpara de la mesilla, juró haber escuchado un leve crujido de felpa vieja arrastrándose sobre la madera. A la mañana siguiente, el oso ya no miraba hacia la ventana, sino hacia su almohada.»',
+    metadata: [
+      { label: 'Aparece en', value: 'Relatos Oscuros del Tenderete de las Reliquias' },
+      { label: 'Sujeto vinculado', value: 'Samuel' },
+      { label: 'Nivel de riesgo', value: 'Alto — Apego parasitario' },
+    ],
+  },
+  {
+    id: 'reliquia-cuadro-izan',
+    type: 'relic',
+    code: 'REL-027 // LIENZO SELLADO',
+    title: 'El Cuadro de Izan',
+    shortLabel: 'El Cuadro de Izan',
+    subtitle: 'Óleo sin firma · Pigmento de origen indeterminado',
+    bookId: 'libro-tenderete',
+    bookTitle: 'Relatos Oscuros del Tenderete de las Reliquias',
+    x: 455,
+    y: 720,
+    cover: null,
+    coverMotif: 'frame',
+    warning: 'EVITAR CONTEMPLACIÓN PROLONGADA',
+    synopsis:
+      'Un lienzo oscuro adquirido en un arrebato de ambición artística. Para Izan, un pintor obsesionado con alcanzar la obra definitiva, aquel cuadro parecía ofrecer el secreto del trazo perfecto… siempre que aceptara mirar un segundo más de lo debido en las sombras del fondo.',
+    excerpt:
+      '«Cada noche la pincelada cambiaba de lugar un milímetro imperceptible. No era la pintura lo que se secaba en el estudio, sino la frontera entre el retratado y quien sostenía el pincel.»',
+    metadata: [
+      { label: 'Aparece en', value: 'Relatos Oscuros del Tenderete de las Reliquias' },
+      { label: 'Sujeto vinculado', value: 'Izan' },
+      { label: 'Nivel de riesgo', value: 'Crítico — Distorsión perceptiva' },
+    ],
+  },
+  {
+    id: 'reliquia-llave-sin-cerradura',
+    type: 'relic',
+    code: 'REL-041 // SECCIÓN EXTRV.',
+    title: 'La Llave sin Cerradura',
+    shortLabel: 'La Llave sin Cerradura',
+    subtitle: 'Hierro forjado · Etiqueta de consigna ilegible',
+    bookId: 'libro-objetos-perdidos',
+    bookTitle: 'Relatos Oscuros: Sección de Objetos Perdidos',
+    x: 1770,
+    y: 340,
+    cover: null,
+    coverMotif: 'key',
+    warning: 'NO PROBAR EN PUERTAS DOMÉSTICAS',
+    synopsis:
+      'Hallada en el compartimento olvidado de una estación nocturna, esta llave fría al tacto no encaja en ninguna puerta ordinaria. Sin embargo, quienes la guardan en el bolsillo aseguran escuchar el chasquido de un pestillo abriéndose en paredes donde antes solo había yeso.',
+    excerpt:
+      '«El problema de encontrar una llave perdida no es descubrir qué puerta abre, sino averiguar qué llevaba décadas esperando al otro lado a que alguien girase el picaporte.»',
+    metadata: [
+      { label: 'Aparece en', value: 'Relatos Oscuros: Sección de Objetos Perdidos' },
+      { label: 'Origen', value: 'Consigna n.º 19 (Sin reclamar)' },
+      { label: 'Nivel de riesgo', value: 'Severo — Apertura espacial' },
+    ],
+  },
+  {
+    id: 'reliquia-reloj-consigna',
+    type: 'relic',
+    code: 'REL-053 // SECCIÓN EXTRV.',
+    title: 'El Reloj de Bolsillo Detenido',
+    shortLabel: 'El Reloj Detenido',
+    subtitle: 'Latón ennegrecido · Detenido a las 03:17',
+    bookId: 'libro-objetos-perdidos',
+    bookTitle: 'Relatos Oscuros: Sección de Objetos Perdidos',
+    x: 1740,
+    y: 735,
+    cover: null,
+    coverMotif: 'clock',
+    warning: 'NO DAR CUERDA BAJO NINGÚN CONCEPTO',
+    synopsis:
+      'Su maquinaria carece de muelle real y sus manecillas llevan décadas clavadas en la misma hora de la madrugada. Aun así, en el silencio absoluto del archivo, quienes acercan el oído perciben un latido acompasado que imita el pulso exacto de quien lo sostiene.',
+    excerpt:
+      '«Al abrir la tapa grabada, el segundero dio un único salto hacia atrás. Durante un instante interminable, la habitación entera contuvo el aliento.»',
+    metadata: [
+      { label: 'Aparece en', value: 'Relatos Oscuros: Sección de Objetos Perdidos' },
+      { label: 'Estado', value: 'Bajo custodia sellada' },
+      { label: 'Nivel de riesgo', value: 'Moderado — Anomalía temporal' },
+    ],
+  },
+
+  // =========================================================================
+  // 4. NODO MULTIMEDIA (BOOKTRAILERS)
+  // =========================================================================
+  {
+    id: 'media-booktrailers',
+    type: 'media',
+    code: 'AUD-VIS // PROYECCIÓN',
+    title: 'Booktrailers y Piezas Visuales',
+    shortLabel: 'Booktrailers',
+    subtitle: 'Sala de proyección del archivo',
+    x: 840,
+    y: 1015,
+    cover: null,
+    coverMotif: 'reel',
+    synopsis:
+      'Adéntrate en la atmósfera sonora y visual de los libros de Jorge Aranda. Piezas breves diseñadas para abrir la puerta a El Tenderete de las Reliquias y la Sección de Objetos Perdidos antes de pasar la primera página.',
+    excerpt:
+      '«Se recomienda visualizar las proyecciones con auriculares y luz tenue.»',
+    metadata: [
+      { label: 'Formato', value: 'Proyección HD · Audio inmersivo' },
+      { label: 'Piezas', value: '2 booktrailers preparados' },
+    ],
+    trailers: [
+      {
+        id: 'trailer-tenderete',
+        title: 'Booktrailer — Relatos Oscuros del Tenderete de las Reliquias',
+        duration: '01:18',
+        description:
+          'Un vistazo a las sombras tras el mostrador del Tenderete y a los contratos que nadie debería firmar a la ligera.',
+        // Sustituye embedUrl por el enlace real de YouTube/Vimeo (ej. 'https://www.youtube.com/embed/TU_ID')
+        // o usa localVideoUrl: '/videos/trailer-tenderete.mp4'
+        embedUrl: '',
+        localVideoUrl: '',
+        bookId: 'libro-tenderete',
+      },
+      {
+        id: 'trailer-objetos-perdidos',
+        title: 'Teaser — Sección de Objetos Perdidos',
+        duration: '00:54',
+        description:
+          'Aquello que crees haber extraviado sigue aguardando en la oscuridad a que pronuncies su nombre.',
+        embedUrl: '',
+        localVideoUrl: '',
+        bookId: 'libro-objetos-perdidos',
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 5. NODO AUTOR (JORGE ARANDA)
+  // =========================================================================
+  {
+    id: 'autor-jorge-aranda',
+    type: 'author',
+    code: 'AUT-001 // ARCHIVISTA',
+    title: 'Jorge Aranda',
+    shortLabel: 'Jorge Aranda',
+    subtitle: 'Escritor de terror, misterio y fantasía oscura',
+    x: 1365,
+    y: 1015,
+    cover: '/images/jorge-aranda.jpg',
+    coverPosition: '50% 24%',
+    coverMotif: 'author',
+    synopsis:
+      'Escritor nacido en Córdoba (1985), apasionado del terror clásico, el suspense psicológico y los objetos cargados de historia secreta. A través de sus antologías de Relatos Oscuros construye un universo interconectado donde lo cotidiano se agrieta para revelar miedos ancestrales, pactos imposibles y misterios que persiguen al lector mucho después de cerrar el libro.',
+    excerpt:
+      '«Escribo sobre aquellas grietas de la realidad que preferimos ignorar cuando apagamos la luz.»',
+    metadata: [
+      { label: 'Origen', value: 'Córdoba, España' },
+      { label: 'Especialidad', value: 'Terror, Misterio y Relato Corto' },
+      { label: 'Instagram oficial', value: '@jorgearanda_escritor' },
+      { label: 'Contacto prensa/eventos', value: 'Abierto a presentaciones y colaboraciones' },
+    ],
+    socials: [
+      {
+        label: 'Instagram (@jorgearanda_escritor)',
+        url: 'https://www.instagram.com/jorgearanda_escritor/',
+        handle: '@jorgearanda_escritor',
+      },
+    ],
+  },
+];
+
+export const ARCHIVE_CONNECTIONS = [
+  // Núcleo <-> Libros
+  { from: 'tenderete-hub', to: 'libro-tenderete', primary: true },
+  { from: 'tenderete-hub', to: 'libro-objetos-perdidos', primary: true },
+
+  // Núcleo <-> Multimedia y Autor
+  { from: 'tenderete-hub', to: 'media-booktrailers', primary: true },
+  { from: 'tenderete-hub', to: 'autor-jorge-aranda', primary: true },
+
+  // Libro I <-> Reliquias
+  { from: 'libro-tenderete', to: 'reliquia-osito-samuel', primary: false },
+  { from: 'libro-tenderete', to: 'reliquia-cuadro-izan', primary: false },
+
+  // Libro II <-> Reliquias
+  { from: 'libro-objetos-perdidos', to: 'reliquia-llave-sin-cerradura', primary: false },
+  { from: 'libro-objetos-perdidos', to: 'reliquia-reloj-consigna', primary: false },
+
+  // Hilos sutiles transversales (estilo dark.netflix.io)
+  { from: 'libro-tenderete', to: 'media-booktrailers', subtle: true },
+  { from: 'libro-objetos-perdidos', to: 'autor-jorge-aranda', subtle: true },
+  { from: 'media-booktrailers', to: 'autor-jorge-aranda', subtle: true },
+];
+
+export function getNodeById(id) {
+  return ARCHIVE_NODES.find((node) => node.id === id) || null;
+}
+
+export function getConnectedNodeIds(nodeId) {
+  const connected = new Set();
+  ARCHIVE_CONNECTIONS.forEach((edge) => {
+    if (edge.from === nodeId) connected.add(edge.to);
+    if (edge.to === nodeId) connected.add(edge.from);
+  });
+  return Array.from(connected);
+}

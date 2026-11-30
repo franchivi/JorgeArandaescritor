@@ -255,28 +255,96 @@ const SpatialMap = forwardRef(function SpatialMap(
     return () => cancelAnimationFrame(rafId);
   }, [applyTransform, clampCamera]);
 
-  // Eventos de arrastre y rueda de ratón
+  // Eventos de arrastre, pellizco táctil (pinch-to-zoom) y rueda de ratón
   useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return undefined;
 
+    const activePointers = new Map();
+    let prevPinchDist = 0;
+    let prevPinchMid = { x: 0, y: 0 };
+
+    const getPinchMetrics = () => {
+      const pts = Array.from(activePointers.values());
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      return {
+        dist: Math.hypot(dx, dy),
+        midX: (pts[0].x + pts[1].x) / 2,
+        midY: (pts[0].y + pts[1].y) / 2,
+      };
+    };
+
     const onPointerDown = (e) => {
-      // No iniciar drag si se pulsa sobre un botón de control
+      // No iniciar drag/zoom si se pulsa sobre un botón de control
       if (e.target.closest('[data-map-control="true"]')) return;
       const cam = camRef.current;
       if (cam.activeTween) cam.activeTween.kill();
+
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       cam.isPointerDown = true;
-      cam.hasMoved = false;
       cam.vx = 0;
       cam.vy = 0;
-      cam.lastX = e.clientX;
-      cam.lastY = e.clientY;
-      setIsDragging(true);
+
+      if (activePointers.size === 1) {
+        cam.hasMoved = false;
+        cam.lastX = e.clientX;
+        cam.lastY = e.clientY;
+        setIsDragging(true);
+      } else if (activePointers.size === 2) {
+        cam.hasMoved = true;
+        const { dist, midX, midY } = getPinchMetrics();
+        prevPinchDist = dist;
+        prevPinchMid = { x: midX, y: midY };
+        setIsDragging(false);
+      }
     };
 
     const onPointerMove = (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
       const cam = camRef.current;
-      if (!cam.isPointerDown) return;
+
+      // Zoom con dos dedos (pinch-to-zoom) + desplazamiento simultáneo del punto medio
+      if (activePointers.size === 2) {
+        const { dist, midX, midY } = getPinchMetrics();
+        if (prevPinchDist > 0 && dist > 0) {
+          const rect = viewport.getBoundingClientRect();
+          const localPrevMidX = prevPinchMid.x - rect.left;
+          const localPrevMidY = prevPinchMid.y - rect.top;
+          const localMidX = midX - rect.left;
+          const localMidY = midY - rect.top;
+
+          const worldX = (localPrevMidX - cam.x) / cam.scale;
+          const worldY = (localPrevMidY - cam.y) / cam.scale;
+
+          const zoomFactor = dist / prevPinchDist;
+          const nextScale = Math.min(
+            MAP_CONFIG.maxZoom,
+            Math.max(MAP_CONFIG.minZoom, cam.scale * zoomFactor)
+          );
+
+          const rawX = localMidX - worldX * nextScale;
+          const rawY = localMidY - worldY * nextScale;
+          const clamped = clampCamera(rawX, rawY, nextScale);
+
+          cam.scale = nextScale;
+          cam.x = clamped.x;
+          cam.y = clamped.y;
+          cam.vx = 0;
+          cam.vy = 0;
+          applyTransform();
+          setZoomPercent(Math.round(nextScale * 100));
+        }
+
+        prevPinchDist = dist;
+        prevPinchMid = { x: midX, y: midY };
+        return;
+      }
+
+      // Arrastre con un dedo o ratón
+      if (!cam.isPointerDown || activePointers.size !== 1) return;
 
       const dx = e.clientX - cam.lastX;
       const dy = e.clientY - cam.lastY;
@@ -295,9 +363,24 @@ const SpatialMap = forwardRef(function SpatialMap(
       applyTransform();
     };
 
-    const onPointerUp = () => {
-      camRef.current.isPointerDown = false;
-      setIsDragging(false);
+    const onPointerUp = (e) => {
+      activePointers.delete(e.pointerId);
+      const cam = camRef.current;
+
+      if (activePointers.size === 1) {
+        // Al soltar un dedo tras el zoom, reanclamos el dedo restante sin saltos
+        const [remaining] = activePointers.values();
+        cam.lastX = remaining.x;
+        cam.lastY = remaining.y;
+        cam.vx = 0;
+        cam.vy = 0;
+        prevPinchDist = 0;
+        setIsDragging(true);
+      } else if (activePointers.size === 0) {
+        cam.isPointerDown = false;
+        prevPinchDist = 0;
+        setIsDragging(false);
+      }
     };
 
     const onWheel = (e) => {
@@ -331,16 +414,24 @@ const SpatialMap = forwardRef(function SpatialMap(
       setZoomPercent(Math.round(nextScale * 100));
     };
 
+    const preventSafariGesture = (e) => e.preventDefault();
+
     viewport.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
     viewport.addEventListener('wheel', onWheel, { passive: false });
+    viewport.addEventListener('gesturestart', preventSafariGesture);
+    viewport.addEventListener('gesturechange', preventSafariGesture);
 
     return () => {
       viewport.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
       viewport.removeEventListener('wheel', onWheel);
+      viewport.removeEventListener('gesturestart', preventSafariGesture);
+      viewport.removeEventListener('gesturechange', preventSafariGesture);
     };
   }, [applyTransform, clampCamera]);
 

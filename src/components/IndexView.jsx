@@ -173,6 +173,19 @@ export default function IndexView({ onExploreNodeInMap, onOpenTrailer, onSwitchT
                 className="group flex flex-col justify-between border border-[#c5a059]/18 bg-[#111115]/80 p-6 backdrop-blur-md transition-all duration-300 hover:border-[#c5a059]/48"
               >
                 <div>
+                  {relic.cover && (
+                    <div className="mb-4">
+                      <ArtifactVisual
+                        cover={relic.cover}
+                        coverPosition={relic.coverPosition}
+                        fit="contain"
+                        motif={relic.coverMotif}
+                        title={relic.title}
+                        aspect="aspect-[4/4.2]"
+                      />
+                    </div>
+                  )}
+
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-[9px] tracking-[0.24em] text-[#c5a059] uppercase">
                       <Sparkles strokeWidth={1.4} className="h-3 w-3" />

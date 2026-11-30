@@ -33,6 +33,7 @@ export default function DossierPanel({
   const [contactOpen, setContactOpen] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [formSent, setFormSent] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState(null);
 
   // Animación de entrada del panel con GSAP
   useEffect(() => {
@@ -139,13 +140,13 @@ export default function DossierPanel({
         <ArtifactVisual
           cover={node.cover}
           coverPosition={node.coverPosition}
-          fit={node.type === 'book' ? 'contain' : 'cover'}
+          fit={node.type === 'author' ? 'cover' : 'contain'}
           motif={node.coverMotif}
           title={node.title}
           code={node.code}
           badge={node.badge}
           aspect={
-            node.type === 'book'
+            node.type === 'book' || (node.cover && node.type !== 'author')
               ? 'aspect-[4/4.6]'
               : node.type === 'author'
                 ? 'aspect-[4/4.3]'
@@ -219,6 +220,40 @@ export default function DossierPanel({
                     {story.summary}
                   </p>
                 </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Galería de ilustraciones del volumen */}
+        {node.gallery && node.gallery.length > 0 && (
+          <div className="space-y-3 border-t border-[#c5a059]/15 pt-5">
+            <h3 className="text-[10px] font-medium tracking-[0.26em] text-[#c5a059] uppercase">
+              Ilustraciones del volumen
+            </h3>
+            <div className="grid grid-cols-2 gap-2.5">
+              {node.gallery.map((item) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  onMouseEnter={() => audioEngine.playHover()}
+                  onClick={() => {
+                    audioEngine.playClick();
+                    setLightboxImage(item);
+                  }}
+                  className="group relative aspect-[4/4.5] cursor-pointer overflow-hidden border border-[#c5a059]/22 bg-[#0a0a0d] text-left transition-all hover:border-[#c5a059]/70"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.caption}
+                    className="h-full w-full object-cover opacity-88 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070709] via-[#070709]/75 to-transparent px-2.5 pt-6 pb-2">
+                    <span className="block truncate text-[9px] tracking-[0.12em] text-[#e6e2d8]/90">
+                      {item.caption}
+                    </span>
+                  </div>
+                </button>
               ))}
             </div>
           </div>
@@ -446,6 +481,34 @@ export default function DossierPanel({
           </div>
         )}
       </div>
+
+      {/* Lightbox para ampliar ilustraciones */}
+      {lightboxImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightboxImage(null)}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#040406]/92 p-4 backdrop-blur-md sm:p-8"
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxImage(null)}
+            className="absolute top-5 right-5 flex h-9 w-9 cursor-pointer items-center justify-center border border-[#c5a059]/35 bg-[#111115]/90 text-[#e6e2d8] hover:border-[#c5a059]"
+            aria-label="Cerrar imagen"
+          >
+            <X strokeWidth={1.4} className="h-4 w-4" />
+          </button>
+          <img
+            src={lightboxImage.src}
+            alt={lightboxImage.caption}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[82vh] max-w-[92vw] border border-[#c5a059]/30 bg-[#0b0b0e] object-contain shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
+          />
+          <p className="font-display mt-4 text-center text-xs tracking-[0.16em] text-[#c5a059] uppercase">
+            {lightboxImage.caption}
+          </p>
+        </div>
+      )}
     </aside>
   );
 }

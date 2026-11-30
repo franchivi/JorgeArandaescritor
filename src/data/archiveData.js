@@ -49,7 +49,8 @@ export const ARCHIVE_NODES = [
     subtitle: 'El Universo Literario de Jorge Aranda',
     x: 1365,
     y: 1015,
-    cover: null,
+    cover: '/images/anticuario-tenderete.jpg',
+    coverPosition: '46% 48%',
     coverMotif: 'compass',
     warning: 'ACCESO RESTRINGIDO — CLAÚSULA DE PERMANENCIA ACTIVA',
     synopsis:
@@ -145,6 +146,24 @@ export const ARCHIVE_NODES = [
         nodeId: 'reliquia-linterna-leo',
       },
     ],
+    gallery: [
+      {
+        src: '/images/anticuario-tenderete.jpg',
+        caption: 'El Anticuario — El Tenderete de las Reliquias',
+      },
+      {
+        src: '/images/ilustracion-secuestrador-suenos.jpg',
+        caption: 'I. El secuestrador de Sueños',
+      },
+      {
+        src: '/images/ilustracion-defectos-temporales.jpg',
+        caption: 'II. Defectos Temporales',
+      },
+      {
+        src: '/images/ilustracion-rie-entre-sombras.jpg',
+        caption: 'III. El que ríe entre las sombras',
+      },
+    ],
     excerpt:
       '«El tenderete de las reliquias vuelve a abrir sus puertas. Esta vez, intentarán recuperar objetos que una vez tuvieron en su poder.»',
     metadata: [
@@ -229,7 +248,8 @@ export const ARCHIVE_NODES = [
     bookTitle: 'Relatos Oscuros: Sección de Objetos Perdidos',
     x: 1770,
     y: 320,
-    cover: null,
+    cover: '/images/ilustracion-secuestrador-suenos.jpg',
+    coverPosition: '50% 42%',
     coverMotif: 'thread',
     warning: 'SEGUIR LAS PLUMAS BAJO PROPIA RESPONSABILIDAD',
     synopsis:
@@ -253,7 +273,8 @@ export const ARCHIVE_NODES = [
     bookTitle: 'Relatos Oscuros: Sección de Objetos Perdidos',
     x: 1835,
     y: 540,
-    cover: null,
+    cover: '/images/ilustracion-defectos-temporales.jpg',
+    coverPosition: '50% 46%',
     coverMotif: 'clock',
     warning: 'ANOMALÍA DE BUCLE TEMPORAL ACTIVA',
     synopsis:
@@ -277,7 +298,8 @@ export const ARCHIVE_NODES = [
     bookTitle: 'Relatos Oscuros: Sección de Objetos Perdidos',
     x: 1745,
     y: 765,
-    cover: null,
+    cover: '/images/ilustracion-rie-entre-sombras.jpg',
+    coverPosition: '50% 38%',
     coverMotif: 'lantern',
     warning: 'NO ENFOCAR DIRECTAMENTE A LAS SOMBRAS DEL ASILO',
     synopsis:

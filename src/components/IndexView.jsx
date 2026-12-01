@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   Compass,
   ExternalLink,
@@ -8,14 +7,17 @@ import {
   Play,
   ShoppingBag,
   Sparkles,
-  X,
 } from 'lucide-react';
 import { ARCHIVE_NODES, SITE_CONFIG } from '../data/archiveData';
 import { audioEngine } from '../utils/audio';
 import ArtifactVisual from './ArtifactVisual';
 
-export default function IndexView({ onExploreNodeInMap, onOpenTrailer, onSwitchToMap }) {
-  const [lightboxImage, setLightboxImage] = useState(null);
+export default function IndexView({
+  onExploreNodeInMap,
+  onOpenTrailer,
+  onSwitchToMap,
+  onOpenLightbox,
+}) {
   const books = ARCHIVE_NODES.filter((n) => n.type === 'book');
   const relics = ARCHIVE_NODES.filter((n) => n.type === 'relic');
   const mediaNode = ARCHIVE_NODES.find((n) => n.type === 'media');
@@ -132,7 +134,7 @@ export default function IndexView({ onExploreNodeInMap, onOpenTrailer, onSwitchT
                             onMouseEnter={() => audioEngine.playHover()}
                             onClick={() => {
                               audioEngine.playClick();
-                              setLightboxImage(item);
+                              onOpenLightbox?.(item);
                             }}
                             className="group relative aspect-[4/4.5] cursor-pointer overflow-hidden border border-[#c5a059]/22 bg-[#0a0a0d] text-left transition-all hover:border-[#c5a059]/75"
                           >
@@ -370,33 +372,6 @@ export default function IndexView({ onExploreNodeInMap, onOpenTrailer, onSwitchT
           </section>
         )}
       </div>
-
-      {lightboxImage && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#040406]/92 p-4 backdrop-blur-md sm:p-8"
-        >
-          <button
-            type="button"
-            onClick={() => setLightboxImage(null)}
-            className="absolute top-5 right-5 flex h-9 w-9 cursor-pointer items-center justify-center border border-[#c5a059]/35 bg-[#111115]/90 text-[#e6e2d8] hover:border-[#c5a059]"
-            aria-label="Cerrar imagen"
-          >
-            <X strokeWidth={1.4} className="h-4 w-4" />
-          </button>
-          <img
-            src={lightboxImage.src}
-            alt={lightboxImage.caption}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[82vh] max-w-[92vw] border border-[#c5a059]/30 bg-[#0b0b0e] object-contain shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
-          />
-          <p className="font-display mt-4 text-center text-xs tracking-[0.16em] text-[#c5a059] uppercase">
-            {lightboxImage.caption}
-          </p>
-        </div>
-      )}
     </main>
   );
 }

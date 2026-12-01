@@ -17,6 +17,8 @@
     width: 100%;
     margin: 0;
     padding: 0;
+    overscroll-behavior: none;
+    overscroll-behavior-x: none;
     background-color: var(--bg-obsidian);
     color: var(--text-bone);
     font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;

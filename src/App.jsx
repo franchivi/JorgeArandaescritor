@@ -10,15 +10,49 @@ import TrailerModal from './components/TrailerModal';
 import { getNodeById } from './data/archiveData';
 import { audioEngine } from './utils/audio';
 
+const DEFAULT_TITLE = 'Jorge Aranda — Relatos Oscuros y Archivo de Reliquias';
+const DEFAULT_DESCRIPTION =
+  'Web oficial de Jorge Aranda, escritor de terror y misterio en Córdoba, España. Explora el archivo interactivo de El Tenderete de las Reliquias, libros, relatos oscuros y booktrailers.';
+
+function getInitialRoute() {
+  const defaultView =
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'index' : 'map';
+
+  if (typeof window === 'undefined') {
+    return { hasEntered: false, view: defaultView, nodeId: null, defaultView };
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const nodoParam = params.get('nodo');
+  const vistaParam = params.get('vista');
+
+  if (nodoParam && getNodeById(nodoParam)) {
+    return { hasEntered: true, view: 'map', nodeId: nodoParam, defaultView };
+  }
+
+  if (vistaParam === 'indice' || vistaParam === 'index') {
+    return { hasEntered: true, view: 'index', nodeId: null, defaultView };
+  }
+
+  if (vistaParam === 'mapa' || vistaParam === 'map') {
+    return { hasEntered: true, view: 'map', nodeId: null, defaultView };
+  }
+
+  return { hasEntered: false, view: defaultView, nodeId: null, defaultView };
+}
+
 export default function App() {
-  const [hasEntered, setHasEntered] = useState(false);
+  const initialRouteRef = useRef(null);
+  if (!initialRouteRef.current) {
+    initialRouteRef.current = getInitialRoute();
+  }
+
+  const [hasEntered, setHasEntered] = useState(() => initialRouteRef.current.hasEntered);
   const [isAudioOn, setIsAudioOn] = useState(false);
   // En móviles (< 768px) activamos "Libros e Índice" por defecto para máxima usabilidad táctil
-  const initialViewRef = useRef(
-    typeof window !== 'undefined' && window.innerWidth < 768 ? 'index' : 'map'
-  );
-  const [view, setView] = useState(() => initialViewRef.current);
-  const [selectedNodeId, setSelectedNodeId] = useState(null);
+  const initialViewRef = useRef(initialRouteRef.current.defaultView);
+  const [view, setView] = useState(() => initialRouteRef.current.view);
+  const [selectedNodeId, setSelectedNodeId] = useState(() => initialRouteRef.current.nodeId);
   const [activeTrailer, setActiveTrailer] = useState(null);
   const [lightboxImage, setLightboxImage] = useState(null);
   const [exitToastVisible, setExitToastVisible] = useState(false);
@@ -166,6 +200,36 @@ export default function App() {
   }, []);
 
   const selectedNode = selectedNodeId ? getNodeById(selectedNodeId) : null;
+
+  // Deep linking (?nodo=... / ?vista=indice) y título/descripción dinámicos para SEO
+  useEffect(() => {
+    if (!hasEntered) return;
+
+    const url = new URL(window.location.href);
+    if (selectedNode) {
+      url.searchParams.set('nodo', selectedNode.id);
+      url.searchParams.delete('vista');
+      document.title = `${selectedNode.title} — Jorge Aranda`;
+    } else if (view === 'index') {
+      url.searchParams.delete('nodo');
+      url.searchParams.set('vista', 'indice');
+      document.title = 'Libros e Índice — Jorge Aranda';
+    } else {
+      url.searchParams.delete('nodo');
+      url.searchParams.delete('vista');
+      document.title = DEFAULT_TITLE;
+    }
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        selectedNode?.synopsis ? selectedNode.synopsis.slice(0, 158) : DEFAULT_DESCRIPTION
+      );
+    }
+
+    window.history.replaceState(window.history.state, '', url.pathname + url.search);
+  }, [hasEntered, view, selectedNode]);
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-[#070709] text-[#e6e2d8]">

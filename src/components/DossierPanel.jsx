@@ -295,11 +295,10 @@ export default function DossierPanel({
                 rel="noopener noreferrer"
                 onMouseEnter={() => audioEngine.playHover()}
                 onClick={() => audioEngine.playClick()}
-                className={`flex w-full items-center justify-between px-4 py-3.5 text-[11px] font-medium tracking-[0.22em] uppercase transition-all duration-300 ${
-                  link.primary
+                className={`flex w-full items-center justify-between px-4 py-3.5 text-[11px] font-medium tracking-[0.22em] uppercase transition-all duration-300 ${link.primary
                     ? 'border border-[#c5a059] bg-[#c5a059]/16 text-[#e6e2d8] hover:bg-[#c5a059] hover:text-[#070709]'
                     : 'border border-[#c5a059]/28 bg-[#0b0b0f]/70 text-[#e6e2d8]/85 hover:border-[#c5a059]/70 hover:text-[#c5a059]'
-                }`}
+                  }`}
               >
                 <span className="flex items-center gap-2.5">
                   <ShoppingBag strokeWidth={1.4} className="h-4 w-4" />

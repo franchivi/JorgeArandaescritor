@@ -16,12 +16,14 @@ import {
   X,
 } from 'lucide-react';
 import {
+  AMAZON_REVIEWS,
   SITE_CONFIG,
   getConnectedNodeIds,
   getNodeById,
 } from '../data/archiveData';
 import { audioEngine } from '../utils/audio';
 import ArtifactVisual from './ArtifactVisual';
+import GuestbookSection from './GuestbookSection';
 
 export default function DossierPanel({
   node,
@@ -332,6 +334,59 @@ export default function DossierPanel({
                 <ExternalLink strokeWidth={1.4} className="h-3.5 w-3.5 opacity-75" />
               </a>
             ))}
+          </div>
+        )}
+
+        {/* Reseñas reales de Amazon (si es nodo reseñas) */}
+        {node.type === 'reviews' && (
+          <div className="space-y-3 border-t border-[#c5a059]/15 pt-5">
+            {node.reviewsUrl && (
+              <a
+                href={node.reviewsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => audioEngine.playClick()}
+                className="flex w-full items-center justify-between border border-[#c5a059] bg-[#c5a059]/16 px-4 py-3 text-[10px] font-medium tracking-[0.2em] text-[#e6e2d8] uppercase transition-all hover:bg-[#c5a059] hover:text-[#070709]"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Star className="h-3.5 w-3.5 fill-current" />
+                  Ver todas las reseñas en Amazon
+                </span>
+                <ExternalLink strokeWidth={1.4} className="h-3.5 w-3.5" />
+              </a>
+            )}
+            <div className="space-y-3">
+              {AMAZON_REVIEWS.map((review) => (
+                <article
+                  key={review.id}
+                  className="border border-[#c5a059]/18 bg-[#0a0a0d]/85 p-4"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-0.5">
+                      {[...Array(review.rating)].map((_, idx) => (
+                        <Star key={idx} className="h-3 w-3 fill-[#c5a059] text-[#c5a059]" />
+                      ))}
+                    </span>
+                    <span className="text-[9px] tracking-[0.14em] text-[#8a8880] uppercase">
+                      {review.author}
+                    </span>
+                  </div>
+                  <h4 className="font-display mt-2 text-xs tracking-[0.06em] text-[#e6e2d8]">
+                    «{review.title}»
+                  </h4>
+                  <p className="font-editorial mt-1.5 text-sm leading-relaxed italic text-[#e6e2d8]/82">
+                    {review.text}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Libro de Firmas interactivo (si es nodo firmas) */}
+        {node.type === 'guestbook' && (
+          <div className="border-t border-[#c5a059]/15 pt-5">
+            <GuestbookSection compact />
           </div>
         )}
 

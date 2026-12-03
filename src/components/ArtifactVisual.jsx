@@ -7,6 +7,7 @@ import {
   Film,
   Feather,
   Sparkles,
+  Star,
 } from 'lucide-react';
 
 const MOTIF_ICONS = {
@@ -18,6 +19,7 @@ const MOTIF_ICONS = {
   reel: Film,
   author: Feather,
   thread: Sparkles,
+  star: Star,
 };
 
 /**

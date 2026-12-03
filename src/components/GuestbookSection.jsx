@@ -29,7 +29,7 @@ function formatDate(iso) {
   }
 }
 
-export default function GuestbookSection() {
+export default function GuestbookSection({ compact = false }) {
   const { supabaseUrl, supabaseAnonKey, tableName } = SITE_CONFIG.guestbook || {};
   const hasSupabase = Boolean(supabaseUrl && supabaseAnonKey);
   const authHeaders = supabaseAnonKey?.startsWith('eyJ')
@@ -163,24 +163,8 @@ export default function GuestbookSection() {
     setIsSubmitting(false);
   };
 
-  return (
-    <section aria-labelledby="libro-firmas-heading" className="space-y-8">
-      <div>
-        <span className="text-[9px] tracking-[0.28em] text-[#c5a059] uppercase">
-          Registro de Visitantes
-        </span>
-        <h2
-          id="libro-firmas-heading"
-          className="font-display mt-1 text-2xl tracking-[0.1em] text-[#e6e2d8]"
-        >
-          Libro de Firmas del Tenderete
-        </h2>
-        <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#8a8880]">
-          Deja constancia de tu paso por el archivo, qué relato te inquietó más o un mensaje para el autor.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+  const content = (
+    <div className={compact ? 'space-y-6' : 'grid grid-cols-1 gap-8 lg:grid-cols-[0.95fr_1.05fr]'}>
         {/* Formulario de firma */}
         <form
           onSubmit={handleSubmit}
@@ -278,7 +262,11 @@ export default function GuestbookSection() {
         </form>
 
         {/* Lista de firmas */}
-        <div className="archive-scroll max-h-[420px] space-y-3 overflow-y-auto pr-1">
+        <div
+          className={`archive-scroll space-y-3 overflow-y-auto pr-1 ${
+            compact ? 'max-h-[340px]' : 'max-h-[420px]'
+          }`}
+        >
           {isLoading ? (
             <div className="border border-[#c5a059]/15 bg-[#111115]/60 p-6 text-xs text-[#8a8880]">
               Abriendo el registro de visitantes...
@@ -321,6 +309,30 @@ export default function GuestbookSection() {
           )}
         </div>
       </div>
+  );
+
+  if (compact) {
+    return content;
+  }
+
+  return (
+    <section aria-labelledby="libro-firmas-heading" className="space-y-8">
+      <div>
+        <span className="text-[9px] tracking-[0.28em] text-[#c5a059] uppercase">
+          Registro de Visitantes
+        </span>
+        <h2
+          id="libro-firmas-heading"
+          className="font-display mt-1 text-2xl tracking-[0.1em] text-[#e6e2d8]"
+        >
+          Libro de Firmas del Tenderete
+        </h2>
+        <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#8a8880]">
+          Deja constancia de tu paso por el archivo, qué relato te inquietó más o un mensaje para el autor.
+        </p>
+      </div>
+
+      {content}
     </section>
   );
 }

@@ -14,9 +14,11 @@ import {
   Feather,
   Film,
   Minus,
+  PenTool,
   Plus,
   RotateCcw,
   Sparkles,
+  Star,
 } from 'lucide-react';
 import {
   ARCHIVE_CONNECTIONS,
@@ -32,6 +34,8 @@ const NODE_ICONS = {
   relic: Sparkles,
   media: Film,
   author: Feather,
+  reviews: Star,
+  guestbook: PenTool,
 };
 
 const NODE_TYPE_LABELS = {
@@ -40,6 +44,8 @@ const NODE_TYPE_LABELS = {
   relic: 'RELIQUIA',
   media: 'PROYECCIÓN',
   author: 'AUTOR',
+  reviews: 'RESEÑAS',
+  guestbook: 'FIRMAS',
 };
 
 function getCurvePath(fromNode, toNode) {

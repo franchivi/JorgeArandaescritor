@@ -472,14 +472,67 @@ export const ARCHIVE_NODES = [
       },
     ],
   },
+
+  // =========================================================================
+  // 6. RESEÑAS AMAZON Y LIBRO DE FIRMAS EN LA RED
+  // =========================================================================
+  {
+    id: 'resenas-amazon',
+    type: 'reviews',
+    code: 'RES-001 // AMAZON 5,0 ★',
+    title: 'Voces de los Lectores',
+    shortLabel: 'Reseñas Amazon',
+    subtitle: 'Valoraciones verificadas · 5,0 de 5 estrellas',
+    x: 920,
+    y: 235,
+    cover: null,
+    coverMotif: 'star',
+    rating: {
+      value: '5,0',
+      count: 10,
+      reviewsCount: 8,
+    },
+    reviewsUrl:
+      'https://www.amazon.es/portal/customer-reviews/B0GMKN9J2S/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews',
+    synopsis:
+      'Opiniones reales de lectores en Amazon España sobre Relatos Oscuros del Tenderete de las Reliquias, con una valoración media de 5,0 sobre 5 estrellas.',
+    excerpt:
+      '«Fácil de leer y difícil de soltar, sus tres historias te atrapan y no puedes parar de leer.»',
+    metadata: [
+      { label: 'Puntuación media', value: '5,0 / 5 estrellas' },
+      { label: 'Valoraciones', value: '10 calificaciones · 8 reseñas' },
+    ],
+  },
+  {
+    id: 'libro-firmas',
+    type: 'guestbook',
+    code: 'REG-001 // VISITANTES',
+    title: 'Libro de Firmas del Tenderete',
+    shortLabel: 'Libro de Firmas',
+    subtitle: 'Registro público de lectores y visitantes',
+    x: 1280,
+    y: 235,
+    cover: null,
+    coverMotif: 'author',
+    synopsis:
+      'Deja constancia de tu paso por el archivo de Jorge Aranda, qué relato te inquietó más o un mensaje para el autor. Todas las firmas quedan registradas en tiempo real.',
+    excerpt:
+      '«Quien cruza el umbral y deja su nombre en este registro asume la lectura completa de las cláusulas.»',
+    metadata: [
+      { label: 'Registro', value: 'Abierto a todos los lectores' },
+      { label: 'Sincronización', value: 'En vivo (Supabase)' },
+    ],
+  },
 ];
 
 export const ARCHIVE_CONNECTIONS = [
-  // Autor (Centro) <-> Libros, Universo y Proyección
+  // Autor (Centro) <-> Libros, Universo, Proyección, Reseñas y Libro de Firmas
   { from: 'autor-jorge-aranda', to: 'libro-tenderete', primary: true },
   { from: 'autor-jorge-aranda', to: 'libro-objetos-perdidos', primary: true },
   { from: 'autor-jorge-aranda', to: 'media-booktrailers', primary: true },
   { from: 'autor-jorge-aranda', to: 'tenderete-hub', primary: true },
+  { from: 'autor-jorge-aranda', to: 'resenas-amazon', primary: true },
+  { from: 'autor-jorge-aranda', to: 'libro-firmas', primary: true },
 
   // Libro I <-> Reliquias
   { from: 'libro-tenderete', to: 'reliquia-osito-samuel', primary: false },
@@ -493,8 +546,10 @@ export const ARCHIVE_CONNECTIONS = [
 
   // Hilos sutiles transversales (estilo dark.netflix.io)
   { from: 'libro-tenderete', to: 'media-booktrailers', subtle: true },
+  { from: 'libro-tenderete', to: 'resenas-amazon', subtle: true },
   { from: 'libro-objetos-perdidos', to: 'tenderete-hub', subtle: true },
   { from: 'media-booktrailers', to: 'tenderete-hub', subtle: true },
+  { from: 'tenderete-hub', to: 'libro-firmas', subtle: true },
 ];
 
 export const AMAZON_REVIEWS = [

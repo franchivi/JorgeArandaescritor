@@ -7,7 +7,7 @@ import SpatialMap from './components/SpatialMap';
 import DossierPanel from './components/DossierPanel';
 import IndexView from './components/IndexView';
 import TrailerModal from './components/TrailerModal';
-import { getNodeById } from './data/archiveData';
+import { ARCHIVE_NODES, SITE_CONFIG, getNodeById } from './data/archiveData';
 import { audioEngine } from './utils/audio';
 
 const DEFAULT_TITLE = 'Jorge Aranda — Relatos Oscuros y Archivo de Reliquias';
@@ -241,7 +241,30 @@ export default function App() {
       <div aria-hidden="true" className="vignette-overlay" />
 
       {/* Cortinilla de entrada atmosférica */}
-      {!hasEntered && <IntroCurtain onEnter={handleEnterArchive} />}
+      {!hasEntered && (
+        <>
+          <IntroCurtain onEnter={handleEnterArchive} />
+          {/* Contenido semántico accesible para lectores de pantalla y rastreadores antes de pulsar "Entrar" */}
+          <section className="sr-only" aria-label="Archivo literario de Jorge Aranda">
+            <h2>{SITE_CONFIG.authorName} — {SITE_CONFIG.subtitle}</h2>
+            <p>{SITE_CONFIG.tagline}</p>
+            {ARCHIVE_NODES.map((node) => (
+              <article key={node.id}>
+                <h3>{node.title}</h3>
+                {node.subtitle && <p>{node.subtitle}</p>}
+                {node.synopsis && <p>{node.synopsis}</p>}
+                {node.stories?.map((story) => (
+                  <div key={story.title}>
+                    <h4>{story.part}. {story.title}</h4>
+                    <p>{story.summary}</p>
+                  </div>
+                ))}
+              </article>
+            ))}
+            <a href={SITE_CONFIG.instagramUrl}>Instagram oficial de Jorge Aranda</a>
+          </section>
+        </>
+      )}
 
       {/* Experiencia principal tras entrar */}
       {hasEntered && (

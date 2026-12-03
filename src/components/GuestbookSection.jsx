@@ -32,6 +32,9 @@ function formatDate(iso) {
 export default function GuestbookSection() {
   const { supabaseUrl, supabaseAnonKey, tableName } = SITE_CONFIG.guestbook || {};
   const hasSupabase = Boolean(supabaseUrl && supabaseAnonKey);
+  const authHeaders = supabaseAnonKey?.startsWith('eyJ')
+    ? { apikey: supabaseAnonKey, Authorization: `Bearer ${supabaseAnonKey}` }
+    : { apikey: supabaseAnonKey };
 
   const [entries, setEntries] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -56,10 +59,7 @@ export default function GuestbookSection() {
           const res = await fetch(
             `${supabaseUrl.replace(/\/$/, '')}/rest/v1/${tableName}?select=*&order=created_at.desc&limit=30`,
             {
-              headers: {
-                apikey: supabaseAnonKey,
-                Authorization: `Bearer ${supabaseAnonKey}`,
-              },
+              headers: authHeaders,
             }
           );
           if (res.ok) {
@@ -121,8 +121,7 @@ export default function GuestbookSection() {
           {
             method: 'POST',
             headers: {
-              apikey: supabaseAnonKey,
-              Authorization: `Bearer ${supabaseAnonKey}`,
+              ...authHeaders,
               'Content-Type': 'application/json',
               Prefer: 'return=representation',
             },

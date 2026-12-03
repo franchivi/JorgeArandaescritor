@@ -24,6 +24,12 @@ export const SITE_CONFIG = {
     customAmbientUrl: null,
     ambientVolume: 0.28,
   },
+  guestbook: {
+    // Opcional: configura VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en Vercel para firmas globales compartidas
+    supabaseUrl: import.meta.env.VITE_SUPABASE_URL || '',
+    supabaseAnonKey: import.meta.env.VITE_SUPABASE_ANON_KEY || '',
+    tableName: 'firmas',
+  },
 };
 
 export const MAP_CONFIG = {
@@ -126,14 +132,21 @@ export const ARCHIVE_NODES = [
       '«Hay herencias que nadie reclama, cuadros que observan desde la penumbra y recuerdos de la infancia que nunca debieron despertar.»',
     metadata: [
       { label: 'Género', value: 'Terror / Misterio / Fantasía Oscura' },
-      { label: 'Formato', value: 'Tapa blanda y Edición Digital' },
-      { label: 'Conexión', value: 'Origen de la saga del Tenderete' },
+      { label: 'Formato', value: 'Tapa blanda y Edición Kindle' },
+      { label: 'Valoración Amazon', value: '5,0 ★ (10 calificaciones)' },
       { label: 'Editorial / Sello', value: 'Edición Independiente' },
     ],
+    rating: {
+      value: '5,0',
+      count: 10,
+      reviewsCount: 8,
+    },
+    reviewsUrl:
+      'https://www.amazon.es/portal/customer-reviews/B0GMKN9J2S/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews',
     purchaseLinks: [
       {
         label: 'Comprar en Amazon',
-        url: 'https://www.amazon.es/s?k=Jorge+Aranda+Relatos+Oscuros+del+Tenderete+de+las+Reliquias',
+        url: 'https://www.amazon.es/dp/B0GMKN9J2S',
         primary: true,
       },
       {
@@ -482,6 +495,63 @@ export const ARCHIVE_CONNECTIONS = [
   { from: 'libro-tenderete', to: 'media-booktrailers', subtle: true },
   { from: 'libro-objetos-perdidos', to: 'tenderete-hub', subtle: true },
   { from: 'media-booktrailers', to: 'tenderete-hub', subtle: true },
+];
+
+export const AMAZON_REVIEWS = [
+  {
+    id: 'rev-beatriz',
+    author: 'beatriz',
+    rating: 5,
+    title: 'Un libro para disfrutar del misterio',
+    date: 'Compra verificada · Tapa blanda',
+    bookTitle: 'Relatos Oscuros del Tenderete de las Reliquias',
+    text: '¡Me ha encantado! Si te gusta el terror y el misterio, este libro es el equilibrio perfecto entre ambos estilos. Me ha enganchado. ¡Súper recomendable!',
+  },
+  {
+    id: 'rev-araceli',
+    author: 'Araceli Palomo Aguilera',
+    rating: 5,
+    title: 'Espectacular',
+    date: 'Reseña en Amazon España',
+    bookTitle: 'Relatos Oscuros del Tenderete de las Reliquias',
+    text: 'Son tres historias que te ponen en situaciones extremas, y sus personajes creen que la solución a sus problemas está en los objetos de una tienda de antigüedades.',
+  },
+  {
+    id: 'rev-tamara',
+    author: 'Tamara',
+    rating: 5,
+    title: 'Muy adictivo',
+    date: 'Reseña en Amazon España',
+    bookTitle: 'Relatos Oscuros del Tenderete de las Reliquias',
+    text: 'Es un libro muy recomendable. Lo leí en apenas tres días, sus tres historias te atrapan y no puedes parar de leer.',
+  },
+  {
+    id: 'rev-carlos',
+    author: 'CARLOS ARC',
+    rating: 5,
+    title: 'Entretenida lectura',
+    date: 'Reseña en Amazon España',
+    bookTitle: 'Relatos Oscuros del Tenderete de las Reliquias',
+    text: 'Magnífico libro, muy entretenido; esperamos ansiosos la segunda parte de este maravilloso libro.',
+  },
+  {
+    id: 'rev-jose-antonio',
+    author: 'José Antonio Pérez',
+    rating: 5,
+    title: 'Una historia escalofriante',
+    date: 'Reseña en Amazon España',
+    bookTitle: 'Relatos Oscuros del Tenderete de las Reliquias',
+    text: 'Fácil de leer y difícil de soltar, ¡muy recomendable!',
+  },
+  {
+    id: 'rev-carmen',
+    author: 'Carmen María Rodríguez Bey',
+    rating: 5,
+    title: 'Muy entretenido',
+    date: 'Reseña en Amazon España',
+    bookTitle: 'Relatos Oscuros del Tenderete de las Reliquias',
+    text: 'Te atrapa de principio a fin. Muy recomendable.',
+  },
 ];
 
 export function getNodeById(id) {

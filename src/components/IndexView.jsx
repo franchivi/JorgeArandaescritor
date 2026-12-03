@@ -7,10 +7,12 @@ import {
   Play,
   ShoppingBag,
   Sparkles,
+  Star,
 } from 'lucide-react';
-import { ARCHIVE_NODES, SITE_CONFIG } from '../data/archiveData';
+import { AMAZON_REVIEWS, ARCHIVE_NODES, SITE_CONFIG } from '../data/archiveData';
 import { audioEngine } from '../utils/audio';
 import ArtifactVisual from './ArtifactVisual';
+import GuestbookSection from './GuestbookSection';
 
 export default function IndexView({
   onExploreNodeInMap,
@@ -96,6 +98,26 @@ export default function IndexView({
                   <h3 className="font-display mt-2 text-xl leading-snug tracking-[0.06em] text-[#e6e2d8] sm:text-2xl">
                     {book.title}
                   </h3>
+                  {book.rating && (
+                    <a
+                      href={book.reviewsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-2 text-[10px] tracking-[0.16em] text-[#c5a059] uppercase hover:underline"
+                    >
+                      <span className="inline-flex items-center gap-0.5">
+                        {[...Array(5)].map((_, idx) => (
+                          <Star
+                            key={idx}
+                            className="h-3 w-3 fill-[#c5a059] text-[#c5a059]"
+                          />
+                        ))}
+                      </span>
+                      <span>
+                        {book.rating.value}/5 · {book.rating.count} valoraciones en Amazon
+                      </span>
+                    </a>
+                  )}
                   <p className="font-editorial mt-3 border-l border-[#c5a059]/45 pl-3.5 text-base italic text-[#e6e2d8]/85">
                     {book.excerpt}
                   </p>
@@ -310,6 +332,77 @@ export default function IndexView({
             </div>
           </section>
         )}
+
+        {/* Reseñas de Lectores en Amazon */}
+        {AMAZON_REVIEWS.length > 0 && (
+          <section aria-labelledby="resenas-heading">
+            <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <span className="text-[9px] tracking-[0.28em] text-[#c5a059] uppercase">
+                  Amazon España · 5,0 de 5 Estrellas
+                </span>
+                <h2
+                  id="resenas-heading"
+                  className="font-display mt-1 text-2xl tracking-[0.1em] text-[#e6e2d8]"
+                >
+                  Voces de los Lectores
+                </h2>
+              </div>
+
+              {books[0]?.reviewsUrl && (
+                <a
+                  href={books[0].reviewsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => audioEngine.playClick()}
+                  className="inline-flex items-center gap-2 border border-[#c5a059]/45 bg-[#111115]/85 px-4 py-2.5 text-[10px] tracking-[0.2em] text-[#c5a059] uppercase transition-colors hover:bg-[#c5a059] hover:text-[#070709]"
+                >
+                  <span>Ver reseñas en Amazon</span>
+                  <ExternalLink strokeWidth={1.4} className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {AMAZON_REVIEWS.map((review) => (
+                <article
+                  key={review.id}
+                  className="flex flex-col justify-between border border-[#c5a059]/18 bg-[#111115]/82 p-5 backdrop-blur-md"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-0.5">
+                        {[...Array(review.rating)].map((_, idx) => (
+                          <Star
+                            key={idx}
+                            className="h-3 w-3 fill-[#c5a059] text-[#c5a059]"
+                          />
+                        ))}
+                      </span>
+                      <span className="text-[9px] tracking-[0.16em] text-[#8a8880] uppercase">
+                        {review.date}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display mt-3 text-sm tracking-[0.06em] text-[#e6e2d8]">
+                      «{review.title}»
+                    </h3>
+                    <p className="font-editorial mt-2.5 text-base leading-relaxed italic text-[#e6e2d8]/85">
+                      {review.text}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 border-t border-[#c5a059]/14 pt-3 text-[10px] tracking-[0.16em] text-[#c5a059]/90 uppercase">
+                    — {review.author}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Libro de Firmas */}
+        <GuestbookSection />
 
         {/* Sobre el Autor y Contacto */}
         {authorNode && (

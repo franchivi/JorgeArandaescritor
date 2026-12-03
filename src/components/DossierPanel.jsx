@@ -12,6 +12,7 @@ import {
   Play,
   Send,
   ShoppingBag,
+  Star,
   X,
 } from 'lucide-react';
 import {
@@ -287,6 +288,30 @@ export default function DossierPanel({
         {/* CTAs de Compra (si es libro) */}
         {node.purchaseLinks && node.purchaseLinks.length > 0 && (
           <div className="space-y-2.5 pt-1">
+            {node.rating && node.reviewsUrl && (
+              <a
+                href={node.reviewsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => audioEngine.playClick()}
+                className="flex w-full items-center justify-between border border-[#c5a059]/24 bg-[#0a0a0d]/85 px-4 py-2.5 text-[10px] tracking-[0.18em] text-[#c5a059] uppercase transition-colors hover:border-[#c5a059]"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <span className="inline-flex items-center gap-0.5">
+                    {[...Array(5)].map((_, idx) => (
+                      <Star
+                        key={idx}
+                        className="h-3 w-3 fill-[#c5a059] text-[#c5a059]"
+                      />
+                    ))}
+                  </span>
+                  <span>
+                    {node.rating.value}/5 ({node.rating.reviewsCount} reseñas en Amazon)
+                  </span>
+                </span>
+                <ExternalLink strokeWidth={1.4} className="h-3.5 w-3.5" />
+              </a>
+            )}
             {node.purchaseLinks.map((link) => (
               <a
                 key={link.label}

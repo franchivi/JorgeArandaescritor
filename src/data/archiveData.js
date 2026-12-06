@@ -225,7 +225,7 @@ export const ARCHIVE_NODES = [
     purchaseLinks: [
       {
         label: 'Comprar en Amazon',
-        url: 'https://www.amazon.es/s?k=Jorge+Aranda+Relatos+Oscuros+Seccion+de+Objetos+Perdidos',
+        url: 'https://amzn.eu/d/05aMVOQA',
         primary: true,
       },
       {

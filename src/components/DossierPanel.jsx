@@ -377,6 +377,11 @@ export default function DossierPanel({
                   <p className="font-editorial mt-1.5 text-sm leading-relaxed italic text-[#e6e2d8]/82">
                     {review.text}
                   </p>
+                  {review.bookTitle && (
+                    <p className="mt-2 truncate text-[9px] tracking-[0.14em] text-[#c5a059]/80 uppercase">
+                      {review.bookTitle}
+                    </p>
+                  )}
                 </article>
               ))}
             </div>

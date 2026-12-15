@@ -392,8 +392,15 @@ export default function IndexView({
                     </p>
                   </div>
 
-                  <div className="mt-4 border-t border-[#c5a059]/14 pt-3 text-[10px] tracking-[0.16em] text-[#c5a059]/90 uppercase">
-                    — {review.author}
+                  <div className="mt-4 border-t border-[#c5a059]/14 pt-3">
+                    <div className="text-[10px] tracking-[0.16em] text-[#c5a059]/90 uppercase">
+                      — {review.author}
+                    </div>
+                    {review.bookTitle && (
+                      <div className="mt-1 truncate text-[9px] tracking-[0.12em] text-[#8a8880]">
+                        {review.bookTitle}
+                      </div>
+                    )}
                   </div>
                 </article>
               ))}

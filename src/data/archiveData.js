@@ -218,10 +218,16 @@ export const ARCHIVE_NODES = [
       '«El tenderete de las reliquias vuelve a abrir sus puertas. Esta vez, intentarán recuperar objetos que una vez tuvieron en su poder.»',
     metadata: [
       { label: 'Género', value: 'Terror Psicológico / Relato Oscuro' },
-      { label: 'Formato', value: 'Tapa blanda y Edición Digital' },
-      { label: 'Universo', value: 'Archivo Relatos Oscuros' },
-      { label: 'Disponibilidad', value: 'Disponible para pedido' },
+      { label: 'Formato', value: 'Tapa blanda y Edición Kindle' },
+      { label: 'Valoración Amazon', value: '5,0 ★ (Reseña destacada)' },
+      { label: 'Disponibilidad', value: 'Disponible en Amazon' },
     ],
+    rating: {
+      value: '5,0',
+      count: 1,
+      reviewsCount: 1,
+    },
+    reviewsUrl: 'https://www.amazon.es/gp/customer-reviews/R1I12M1LMMVWX9',
     purchaseLinks: [
       {
         label: 'Comprar en Amazon',
@@ -482,20 +488,20 @@ export const ARCHIVE_NODES = [
     code: 'RES-001 // AMAZON 5,0 ★',
     title: 'Voces de los Lectores',
     shortLabel: 'Reseñas Amazon',
-    subtitle: 'Valoraciones verificadas · 5,0 de 5 estrellas',
+    subtitle: 'Valoraciones verificadas · Libro I y Libro II (5,0 ★)',
     x: 920,
     y: 235,
     cover: null,
     coverMotif: 'star',
     rating: {
       value: '5,0',
-      count: 10,
-      reviewsCount: 8,
+      count: 11,
+      reviewsCount: 9,
     },
     reviewsUrl:
       'https://www.amazon.es/portal/customer-reviews/B0GMKN9J2S/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews',
     synopsis:
-      'Opiniones reales de lectores en Amazon España sobre Relatos Oscuros del Tenderete de las Reliquias, con una valoración media de 5,0 sobre 5 estrellas.',
+      'Opiniones reales de lectores en Amazon España sobre Relatos Oscuros del Tenderete de las Reliquias y Relatos Oscuros: Sección de Objetos Perdidos, con una valoración media de 5,0 sobre 5 estrellas.',
     excerpt:
       '«Fácil de leer y difícil de soltar, sus tres historias te atrapan y no puedes parar de leer.»',
     metadata: [
@@ -553,6 +559,15 @@ export const ARCHIVE_CONNECTIONS = [
 ];
 
 export const AMAZON_REVIEWS = [
+  {
+    id: 'rev-sabrinaprincess',
+    author: 'Sabrinaprincess',
+    rating: 5,
+    title: 'Sin poder parar de leer. Muy recomendable.',
+    date: 'Versión Kindle · Libro II',
+    bookTitle: 'Relatos Oscuros: Sección de Objetos Perdidos',
+    text: 'Al igual que el primer libro, este segundo me ha encantado. No he podido parar de leer. Los 3 relatos enganchan desde la primera hoja y si tengo que elegir mi favorito sería el último relato. Recomiendo muchísimo este libro y espero que haya un tercero en un futuro. Me encanta esa tienda de antigüedades.',
+  },
   {
     id: 'rev-beatriz',
     author: 'beatriz',

@@ -1,4 +1,5 @@
 import {
+  Archive,
   Compass,
   ExternalLink,
   Film,
@@ -9,7 +10,7 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
-import { AMAZON_REVIEWS, ARCHIVE_NODES, SITE_CONFIG } from '../data/archiveData';
+import { AMAZON_REVIEWS, ARCHIVE_NODES, SHELF_RELICS, SITE_CONFIG } from '../data/archiveData';
 import { audioEngine } from '../utils/audio';
 import ArtifactVisual from './ArtifactVisual';
 import GuestbookSection from './GuestbookSection';
@@ -18,6 +19,7 @@ export default function IndexView({
   onExploreNodeInMap,
   onOpenTrailer,
   onSwitchToMap,
+  onOpenShelf,
   onOpenLightbox,
 }) {
   const books = ARCHIVE_NODES.filter((n) => n.type === 'book');
@@ -42,18 +44,33 @@ export default function IndexView({
             </p>
           </div>
 
-          <button
-            type="button"
-            onMouseEnter={() => audioEngine.playHover()}
-            onClick={() => {
-              audioEngine.playClick();
-              onSwitchToMap();
-            }}
-            className="inline-flex cursor-pointer items-center gap-2.5 border border-[#c5a059]/60 bg-[#111115]/85 px-5 py-3 text-[10px] font-medium tracking-[0.24em] text-[#c5a059] uppercase backdrop-blur-md transition-all hover:bg-[#c5a059] hover:text-[#070709]"
-          >
-            <Compass strokeWidth={1.4} className="h-4 w-4" />
-            <span>Explorar mapa espacial</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onMouseEnter={() => audioEngine.playHover()}
+              onClick={() => {
+                audioEngine.playClick();
+                onOpenShelf?.(null);
+              }}
+              className="inline-flex cursor-pointer items-center gap-2.5 border border-[#c5a059] bg-[#c5a059]/18 px-5 py-3 text-[10px] font-medium tracking-[0.24em] text-[#e6e2d8] uppercase backdrop-blur-md transition-all hover:bg-[#c5a059] hover:text-[#070709]"
+            >
+              <Archive strokeWidth={1.4} className="h-4 w-4" />
+              <span>Estantería 3D de Objetos</span>
+            </button>
+
+            <button
+              type="button"
+              onMouseEnter={() => audioEngine.playHover()}
+              onClick={() => {
+                audioEngine.playClick();
+                onSwitchToMap();
+              }}
+              className="inline-flex cursor-pointer items-center gap-2.5 border border-[#c5a059]/60 bg-[#111115]/85 px-5 py-3 text-[10px] font-medium tracking-[0.24em] text-[#c5a059] uppercase backdrop-blur-md transition-all hover:bg-[#c5a059] hover:text-[#070709]"
+            >
+              <Compass strokeWidth={1.4} className="h-4 w-4" />
+              <span>Explorar mapa espacial</span>
+            </button>
+          </div>
         </section>
 
         {/* Libros Destacados */}
@@ -208,6 +225,75 @@ export default function IndexView({
                   </div>
                 </div>
               </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Nueva Sección: La Vieja Estantería 3D de Objetos Misteriosos */}
+        <section
+          aria-labelledby="estanteria-3d-heading"
+          className="border border-[#c5a059]/28 bg-[#111115]/88 p-6 backdrop-blur-md sm:p-8"
+        >
+          <div className="flex flex-col items-start justify-between gap-4 border-b border-[#c5a059]/16 pb-6 md:flex-row md:items-end">
+            <div>
+              <span className="text-[9px] tracking-[0.28em] text-[#c5a059] uppercase">
+                Experiencia Interactiva 3D · 6 Objetos Malditos
+              </span>
+              <h2
+                id="estanteria-3d-heading"
+                className="font-display mt-1 text-2xl tracking-[0.1em] text-[#e6e2d8]"
+              >
+                La Vieja Estantería del Tenderete
+              </h2>
+              <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#8a8880]">
+                Recorre en tres dimensiones los estantes del anticuario y pulsa sobre Tosko, Dula,
+                Roger, el Cazador de Sueños, el Reloj del Dr. Coleman o la Linterna de los ochenta
+                para revelar su historia oculta.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onMouseEnter={() => audioEngine.playHover()}
+              onClick={() => {
+                audioEngine.playClick();
+                onOpenShelf?.(null);
+              }}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-2.5 border border-[#c5a059] bg-[#c5a059]/18 px-5 py-3 text-[10px] font-medium tracking-[0.22em] text-[#e6e2d8] uppercase transition-all hover:bg-[#c5a059] hover:text-[#070709]"
+            >
+              <Archive strokeWidth={1.4} className="h-4 w-4" />
+              <span>Abrir Estantería en 3D</span>
+            </button>
+          </div>
+
+          <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
+            {SHELF_RELICS.map((obj) => (
+              <button
+                key={obj.id}
+                type="button"
+                onMouseEnter={() => audioEngine.playHover()}
+                onClick={() => {
+                  audioEngine.playClick();
+                  onOpenShelf?.(obj.id);
+                }}
+                className="group relative flex cursor-pointer flex-col overflow-hidden border border-[#c5a059]/22 bg-[#09090c] text-left transition-all duration-300 hover:border-[#c5a059]"
+              >
+                <div className="aspect-[4/4.6] w-full overflow-hidden bg-[#070709]">
+                  <img
+                    src={obj.image}
+                    alt={obj.name}
+                    className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+                  />
+                </div>
+                <div className="border-t border-[#c5a059]/16 p-2.5">
+                  <span className="font-display block truncate text-xs tracking-[0.06em] text-[#e6e2d8] group-hover:text-[#c5a059]">
+                    {obj.name}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[9px] tracking-[0.12em] text-[#8a8880]">
+                    {obj.storyTitle}
+                  </span>
+                </div>
+              </button>
             ))}
           </div>
         </section>

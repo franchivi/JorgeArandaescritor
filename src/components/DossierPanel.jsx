@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import {
   AlertTriangle,
+  Archive,
   ArrowUpRight,
   BookOpen,
   Check,
@@ -17,6 +18,7 @@ import {
 } from 'lucide-react';
 import {
   AMAZON_REVIEWS,
+  SHELF_RELICS,
   SITE_CONFIG,
   getConnectedNodeIds,
   getNodeById,
@@ -31,6 +33,7 @@ export default function DossierPanel({
   onSelectNode,
   onOpenTrailer,
   onOpenLightbox,
+  onOpenShelf,
 }) {
   const panelRef = useRef(null);
   const contentRef = useRef(null);
@@ -262,28 +265,101 @@ export default function DossierPanel({
           </div>
         )}
 
-        {/* Referencia al libro (si es una reliquia) */}
+        {/* Referencia al libro + Acceso directo al objeto en la Estantería 3D (si es reliquia) */}
         {node.type === 'relic' && node.bookId && (
-          <div className="border border-[#c5a059]/25 bg-[#0a0a0d]/80 p-4">
-            <span className="block text-[9px] tracking-[0.26em] text-[#8a8880] uppercase">
-              Relato contenido en
-            </span>
+          <div className="space-y-2.5">
+            {(() => {
+              const matchedShelfObj = SHELF_RELICS.find((r) => r.storyNodeId === node.id);
+              if (!matchedShelfObj) return null;
+              return (
+                <button
+                  type="button"
+                  onMouseEnter={() => audioEngine.playHover()}
+                  onClick={() => {
+                    audioEngine.playClick();
+                    onOpenShelf?.(matchedShelfObj.id);
+                  }}
+                  className="flex w-full cursor-pointer items-center justify-between border border-[#c5a059] bg-[#c5a059]/16 px-4 py-3 text-[10px] font-medium tracking-[0.2em] text-[#e6e2d8] uppercase transition-all hover:bg-[#c5a059] hover:text-[#070709]"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Archive strokeWidth={1.4} className="h-4 w-4" />
+                    Inspeccionar «{matchedShelfObj.name}» en Estantería 3D
+                  </span>
+                  <ArrowUpRight strokeWidth={1.4} className="h-4 w-4 shrink-0" />
+                </button>
+              );
+            })()}
+            <div className="border border-[#c5a059]/25 bg-[#0a0a0d]/80 p-4">
+              <span className="block text-[9px] tracking-[0.26em] text-[#8a8880] uppercase">
+                Relato contenido en
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  audioEngine.playClick();
+                  onSelectNode(node.bookId);
+                }}
+                className="group mt-2 flex w-full cursor-pointer items-center justify-between text-left"
+              >
+                <span className="font-display text-sm tracking-[0.06em] text-[#c5a059] transition-colors group-hover:text-[#e6e2d8]">
+                  {node.bookTitle}
+                </span>
+                <ArrowUpRight
+                  strokeWidth={1.4}
+                  className="h-4 w-4 shrink-0 text-[#c5a059] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Acceso interactivo a la Estantería 3D (si es nodo estantería) */}
+        {node.type === 'shelf' && (
+          <div className="space-y-4 border-t border-[#c5a059]/15 pt-5">
             <button
               type="button"
+              onMouseEnter={() => audioEngine.playHover()}
               onClick={() => {
                 audioEngine.playClick();
-                onSelectNode(node.bookId);
+                onOpenShelf?.(null);
               }}
-              className="group mt-2 flex w-full cursor-pointer items-center justify-between text-left"
+              className="flex w-full cursor-pointer items-center justify-between border border-[#c5a059] bg-[#c5a059]/18 px-4 py-3.5 text-[11px] font-medium tracking-[0.22em] text-[#e6e2d8] uppercase transition-all hover:bg-[#c5a059] hover:text-[#070709]"
             >
-              <span className="font-display text-sm tracking-[0.06em] text-[#c5a059] transition-colors group-hover:text-[#e6e2d8]">
-                {node.bookTitle}
+              <span className="flex items-center gap-2.5">
+                <Archive strokeWidth={1.4} className="h-4 w-4" />
+                Entrar a la Estantería 3D
               </span>
-              <ArrowUpRight
-                strokeWidth={1.4}
-                className="h-4 w-4 shrink-0 text-[#c5a059] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+              <ArrowUpRight strokeWidth={1.4} className="h-4 w-4" />
             </button>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              {SHELF_RELICS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onMouseEnter={() => audioEngine.playHover()}
+                  onClick={() => {
+                    audioEngine.playClick();
+                    onOpenShelf?.(item.id);
+                  }}
+                  className="group relative aspect-[4/4.3] cursor-pointer overflow-hidden border border-[#c5a059]/22 bg-[#09090c] text-left transition-all hover:border-[#c5a059]"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="h-full w-full object-cover opacity-88 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070709] via-[#070709]/80 to-transparent px-2.5 pt-6 pb-2">
+                    <span className="font-display block truncate text-[11px] tracking-[0.08em] text-[#e6e2d8]">
+                      {item.name}
+                    </span>
+                    <span className="block truncate text-[8px] tracking-[0.14em] text-[#c5a059] uppercase">
+                      {item.storyTitle}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         )}
 

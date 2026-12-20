@@ -9,6 +9,7 @@ import {
 } from 'react';
 import gsap from 'gsap';
 import {
+  Archive,
   BookOpen,
   Compass,
   Feather,
@@ -36,6 +37,7 @@ const NODE_ICONS = {
   author: Feather,
   reviews: Star,
   guestbook: PenTool,
+  shelf: Archive,
 };
 
 const NODE_TYPE_LABELS = {
@@ -46,6 +48,7 @@ const NODE_TYPE_LABELS = {
   author: 'AUTOR',
   reviews: 'RESEÑAS',
   guestbook: 'FIRMAS',
+  shelf: 'VITRINA 3D',
 };
 
 function getCurvePath(fromNode, toNode) {

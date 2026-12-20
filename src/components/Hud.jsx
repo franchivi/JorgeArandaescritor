@@ -1,4 +1,4 @@
-import { Compass, BookOpen, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { Archive, BookOpen, Compass, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { SITE_CONFIG } from '../data/archiveData';
 import { audioEngine } from '../utils/audio';
 
@@ -6,6 +6,7 @@ export default function Hud({
   view,
   onChangeView,
   onResetMap,
+  onResetShelf,
   isAudioOn,
   onToggleAudio,
 }) {
@@ -35,7 +36,7 @@ export default function Hud({
         </div>
       </button>
 
-      {/* Conmutador central [ MAPA ] / [ LIBROS E ÍNDICE ] */}
+      {/* Conmutador central [ MAPA ] / [ ESTANTERÍA 3D ] / [ LIBROS E ÍNDICE ] */}
       <nav
         aria-label="Cambiar vista"
         className="pointer-events-auto flex items-center border border-[#c5a059]/24 bg-[#111115]/82 p-1 backdrop-blur-md"
@@ -47,14 +48,32 @@ export default function Hud({
             audioEngine.playClick();
             onChangeView('map');
           }}
-          className={`flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-[9px] font-medium tracking-[0.22em] uppercase transition-all sm:px-4 sm:text-[10px] ${
+          className={`flex cursor-pointer items-center gap-1.5 px-2.5 py-1.5 text-[9px] font-medium tracking-[0.2em] uppercase transition-all sm:px-3.5 sm:text-[10px] ${
             view === 'map'
               ? 'bg-[#c5a059]/18 text-[#c5a059] shadow-[inset_0_0_0_1px_rgba(197,160,89,0.45)]'
               : 'text-[#8a8880] hover:text-[#e6e2d8]'
           }`}
         >
-          <Compass strokeWidth={1.4} className="h-3.5 w-3.5" />
+          <Compass strokeWidth={1.4} className="h-3.5 w-3.5 shrink-0" />
           <span>Mapa</span>
+        </button>
+
+        <button
+          type="button"
+          onMouseEnter={() => audioEngine.playHover()}
+          onClick={() => {
+            audioEngine.playClick();
+            onChangeView('shelf');
+          }}
+          className={`flex cursor-pointer items-center gap-1.5 px-2.5 py-1.5 text-[9px] font-medium tracking-[0.2em] uppercase transition-all sm:px-3.5 sm:text-[10px] ${
+            view === 'shelf'
+              ? 'bg-[#c5a059]/18 text-[#c5a059] shadow-[inset_0_0_0_1px_rgba(197,160,89,0.45)]'
+              : 'text-[#8a8880] hover:text-[#e6e2d8]'
+          }`}
+        >
+          <Archive strokeWidth={1.4} className="h-3.5 w-3.5 shrink-0" />
+          <span className="hidden md:inline">Estantería 3D</span>
+          <span className="md:hidden">Estantería</span>
         </button>
 
         <button
@@ -64,30 +83,34 @@ export default function Hud({
             audioEngine.playClick();
             onChangeView('index');
           }}
-          className={`flex cursor-pointer items-center gap-1.5 px-3 py-1.5 text-[9px] font-medium tracking-[0.22em] uppercase transition-all sm:px-4 sm:text-[10px] ${
+          className={`flex cursor-pointer items-center gap-1.5 px-2.5 py-1.5 text-[9px] font-medium tracking-[0.2em] uppercase transition-all sm:px-3.5 sm:text-[10px] ${
             view === 'index'
               ? 'bg-[#c5a059]/18 text-[#c5a059] shadow-[inset_0_0_0_1px_rgba(197,160,89,0.45)]'
               : 'text-[#8a8880] hover:text-[#e6e2d8]'
           }`}
         >
-          <BookOpen strokeWidth={1.4} className="h-3.5 w-3.5" />
-          <span className="hidden xs:inline sm:inline">Libros e Índice</span>
+          <BookOpen strokeWidth={1.4} className="h-3.5 w-3.5 shrink-0" />
+          <span className="hidden sm:inline">Libros e Índice</span>
           <span className="sm:hidden">Índice</span>
         </button>
       </nav>
 
-      {/* Acciones derechas: Resetear mapa y Sonido */}
+      {/* Acciones derechas: Resetear mapa/estantería y Sonido */}
       <div className="pointer-events-auto flex items-center gap-2">
-        {view === 'map' && (
+        {(view === 'map' || view === 'shelf') && (
           <button
             type="button"
             onMouseEnter={() => audioEngine.playHover()}
             onClick={() => {
               audioEngine.playClick();
-              onResetMap();
+              if (view === 'shelf') {
+                onResetShelf?.();
+              } else {
+                onResetMap();
+              }
             }}
-            title="Centrar mapa"
-            aria-label="Centrar mapa"
+            title={view === 'shelf' ? 'Vista general de la estantería' : 'Centrar mapa'}
+            aria-label={view === 'shelf' ? 'Vista general de la estantería' : 'Centrar mapa'}
             className="hidden h-9 w-9 cursor-pointer items-center justify-center border border-[#c5a059]/22 bg-[#111115]/80 text-[#8a8880] backdrop-blur-md transition-colors hover:border-[#c5a059]/60 hover:text-[#c5a059] sm:flex"
           >
             <RotateCcw strokeWidth={1.4} className="h-3.5 w-3.5" />

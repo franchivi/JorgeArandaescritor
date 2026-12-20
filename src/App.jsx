@@ -6,8 +6,9 @@ import Hud from './components/Hud';
 import SpatialMap from './components/SpatialMap';
 import DossierPanel from './components/DossierPanel';
 import IndexView from './components/IndexView';
+import RelicShelfView from './components/RelicShelfView';
 import TrailerModal from './components/TrailerModal';
-import { ARCHIVE_NODES, SITE_CONFIG, getNodeById } from './data/archiveData';
+import { ARCHIVE_NODES, SHELF_RELICS, SITE_CONFIG, getNodeById } from './data/archiveData';
 import { audioEngine } from './utils/audio';
 
 const DEFAULT_TITLE = 'Jorge Aranda — Relatos Oscuros y Archivo de Reliquias';
@@ -19,26 +20,59 @@ function getInitialRoute() {
     typeof window !== 'undefined' && window.innerWidth < 768 ? 'index' : 'map';
 
   if (typeof window === 'undefined') {
-    return { hasEntered: false, view: defaultView, nodeId: null, defaultView };
+    return {
+      hasEntered: false,
+      view: defaultView,
+      nodeId: null,
+      shelfRelicId: null,
+      defaultView,
+    };
   }
 
   const params = new URLSearchParams(window.location.search);
   const nodoParam = params.get('nodo');
   const vistaParam = params.get('vista');
+  const reliquiaParam = params.get('reliquia');
+
+  if (reliquiaParam && SHELF_RELICS.some((r) => r.id === reliquiaParam)) {
+    return {
+      hasEntered: true,
+      view: 'shelf',
+      nodeId: null,
+      shelfRelicId: reliquiaParam,
+      defaultView,
+    };
+  }
+
+  if (vistaParam === 'estanteria' || vistaParam === 'shelf') {
+    return {
+      hasEntered: true,
+      view: 'shelf',
+      nodeId: null,
+      shelfRelicId: null,
+      defaultView,
+    };
+  }
 
   if (nodoParam && getNodeById(nodoParam)) {
-    return { hasEntered: true, view: 'map', nodeId: nodoParam, defaultView };
+    return {
+      hasEntered: true,
+      view: 'map',
+      nodeId: nodoParam,
+      shelfRelicId: null,
+      defaultView,
+    };
   }
 
   if (vistaParam === 'indice' || vistaParam === 'index') {
-    return { hasEntered: true, view: 'index', nodeId: null, defaultView };
+    return { hasEntered: true, view: 'index', nodeId: null, shelfRelicId: null, defaultView };
   }
 
   if (vistaParam === 'mapa' || vistaParam === 'map') {
-    return { hasEntered: true, view: 'map', nodeId: null, defaultView };
+    return { hasEntered: true, view: 'map', nodeId: null, shelfRelicId: null, defaultView };
   }
 
-  return { hasEntered: false, view: defaultView, nodeId: null, defaultView };
+  return { hasEntered: false, view: defaultView, nodeId: null, shelfRelicId: null, defaultView };
 }
 
 export default function App() {
@@ -53,17 +87,32 @@ export default function App() {
   const initialViewRef = useRef(initialRouteRef.current.defaultView);
   const [view, setView] = useState(() => initialRouteRef.current.view);
   const [selectedNodeId, setSelectedNodeId] = useState(() => initialRouteRef.current.nodeId);
+  const [selectedShelfRelicId, setSelectedShelfRelicId] = useState(
+    () => initialRouteRef.current.shelfRelicId
+  );
   const [activeTrailer, setActiveTrailer] = useState(null);
   const [lightboxImage, setLightboxImage] = useState(null);
   const [exitToastVisible, setExitToastVisible] = useState(false);
 
   const mapRef = useRef(null);
-  const uiStateRef = useRef({ view, selectedNodeId, activeTrailer, lightboxImage });
+  const uiStateRef = useRef({
+    view,
+    selectedNodeId,
+    selectedShelfRelicId,
+    activeTrailer,
+    lightboxImage,
+  });
   const historyGuardActiveRef = useRef(false);
   const lastBackAttemptRef = useRef(0);
   const exitToastTimerRef = useRef(null);
 
-  uiStateRef.current = { view, selectedNodeId, activeTrailer, lightboxImage };
+  uiStateRef.current = {
+    view,
+    selectedNodeId,
+    selectedShelfRelicId,
+    activeTrailer,
+    lightboxImage,
+  };
 
   useEffect(() => {
     return () => {
@@ -84,6 +133,7 @@ export default function App() {
       const {
         view: curView,
         selectedNodeId: curNode,
+        selectedShelfRelicId: curShelfRelic,
         activeTrailer: curTrailer,
         lightboxImage: curLightbox,
       } = uiStateRef.current;
@@ -98,6 +148,13 @@ export default function App() {
       if (curTrailer) {
         audioEngine.playClick();
         setActiveTrailer(null);
+        window.history.pushState({ archiveGuard: true }, '');
+        return;
+      }
+
+      if (curView === 'shelf' && curShelfRelic) {
+        audioEngine.playClick();
+        setSelectedShelfRelicId(null);
         window.history.pushState({ archiveGuard: true }, '');
         return;
       }
@@ -149,18 +206,22 @@ export default function App() {
     };
   }, [hasEntered]);
 
-  // Cerrar lightbox con tecla Escape
+  // Cerrar lightbox o zoom de estantería con tecla Escape
   useEffect(() => {
-    if (!lightboxImage) return undefined;
+    if (!lightboxImage && !(view === 'shelf' && selectedShelfRelicId)) return undefined;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         audioEngine.playClick();
-        setLightboxImage(null);
+        if (lightboxImage) {
+          setLightboxImage(null);
+        } else if (view === 'shelf' && selectedShelfRelicId) {
+          setSelectedShelfRelicId(null);
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxImage]);
+  }, [lightboxImage, view, selectedShelfRelicId]);
 
   const handleEnterArchive = useCallback(async ({ withSound, immediateAudioOnly, completeTransition }) => {
     if (immediateAudioOnly) {
@@ -191,50 +252,77 @@ export default function App() {
   }, []);
 
   const handleExploreNodeInMap = useCallback((nodeId) => {
+    setSelectedShelfRelicId(null);
     setView('map');
     setSelectedNodeId(nodeId);
-    // Permite montar SpatialMap si veníamos de la vista Índice
+    // Permite montar SpatialMap si veníamos de la vista Índice o Estantería
     requestAnimationFrame(() => {
       mapRef.current?.focusNode(nodeId);
     });
   }, []);
 
-  const selectedNode = selectedNodeId ? getNodeById(selectedNodeId) : null;
+  const handleOpenShelf = useCallback((relicId = null) => {
+    setSelectedNodeId(null);
+    setSelectedShelfRelicId(relicId);
+    setView('shelf');
+  }, []);
 
-  // Deep linking (?nodo=... / ?vista=indice) y título/descripción dinámicos para SEO
+  const selectedNode = selectedNodeId ? getNodeById(selectedNodeId) : null;
+  const selectedShelfRelic = selectedShelfRelicId
+    ? SHELF_RELICS.find((r) => r.id === selectedShelfRelicId) || null
+    : null;
+
+  // Deep linking (?nodo=... / ?vista=indice / ?vista=estanteria / ?reliquia=...) y título dinámico
   useEffect(() => {
     if (!hasEntered) return;
 
     const url = new URL(window.location.href);
-    if (selectedNode) {
+    if (view === 'shelf') {
+      url.searchParams.delete('nodo');
+      if (selectedShelfRelic) {
+        url.searchParams.delete('vista');
+        url.searchParams.set('reliquia', selectedShelfRelic.id);
+        document.title = `${selectedShelfRelic.name} — Estantería de Reliquias · Jorge Aranda`;
+      } else {
+        url.searchParams.delete('reliquia');
+        url.searchParams.set('vista', 'estanteria');
+        document.title = 'La Estantería de las Reliquias (3D) — Jorge Aranda';
+      }
+    } else if (selectedNode) {
       url.searchParams.set('nodo', selectedNode.id);
       url.searchParams.delete('vista');
+      url.searchParams.delete('reliquia');
       document.title = `${selectedNode.title} — Jorge Aranda`;
     } else if (view === 'index') {
       url.searchParams.delete('nodo');
+      url.searchParams.delete('reliquia');
       url.searchParams.set('vista', 'indice');
       document.title = 'Libros e Índice — Jorge Aranda';
     } else {
       url.searchParams.delete('nodo');
       url.searchParams.delete('vista');
+      url.searchParams.delete('reliquia');
       document.title = DEFAULT_TITLE;
     }
 
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        selectedNode?.synopsis ? selectedNode.synopsis.slice(0, 158) : DEFAULT_DESCRIPTION
-      );
+      const descText =
+        view === 'shelf' && selectedShelfRelic
+          ? selectedShelfRelic.description.slice(0, 158)
+          : selectedNode?.synopsis
+            ? selectedNode.synopsis.slice(0, 158)
+            : DEFAULT_DESCRIPTION;
+      metaDesc.setAttribute('content', descText);
     }
 
     window.history.replaceState(window.history.state, '', url.pathname + url.search);
-  }, [hasEntered, view, selectedNode]);
+  }, [hasEntered, view, selectedNode, selectedShelfRelic]);
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-[#070709] text-[#e6e2d8]">
       {/* Fondo 3D WebGL interactivo (niebla, polvo y luz de farol reactiva al cursor) */}
-      <AtmosphereCanvas intensity={view === 'index' ? 0.75 : 1} />
+      <AtmosphereCanvas intensity={view === 'shelf' ? 0.32 : view === 'index' ? 0.75 : 1} />
 
       {/* Capas fijas de textura: grano cinematográfico y viñeta oscura */}
       <div aria-hidden="true" className="film-grain-overlay" />
@@ -261,6 +349,12 @@ export default function App() {
                 ))}
               </article>
             ))}
+            {SHELF_RELICS.map((relic) => (
+              <article key={relic.id}>
+                <h3>{relic.name} — {relic.subtitle}</h3>
+                <p>{relic.description}</p>
+              </article>
+            ))}
             <a href={SITE_CONFIG.instagramUrl}>Instagram oficial de Jorge Aranda</a>
           </section>
         </>
@@ -273,11 +367,15 @@ export default function App() {
             view={view}
             onChangeView={(nextView) => {
               setView(nextView);
-              if (nextView === 'index') {
+              if (nextView !== 'map') {
                 setSelectedNodeId(null);
+              }
+              if (nextView !== 'shelf') {
+                setSelectedShelfRelicId(null);
               }
             }}
             onResetMap={handleResetMap}
+            onResetShelf={() => setSelectedShelfRelicId(null)}
             isAudioOn={isAudioOn}
             onToggleAudio={handleToggleAudio}
           />
@@ -289,11 +387,19 @@ export default function App() {
               onSelectNode={(id) => setSelectedNodeId(id)}
               isDossierOpen={Boolean(selectedNode)}
             />
+          ) : view === 'shelf' ? (
+            <RelicShelfView
+              selectedRelicId={selectedShelfRelicId}
+              onSelectRelic={(id) => setSelectedShelfRelicId(id)}
+              onExploreNodeInMap={handleExploreNodeInMap}
+              onOpenLightbox={(img) => setLightboxImage(img)}
+            />
           ) : (
             <IndexView
               onExploreNodeInMap={handleExploreNodeInMap}
               onOpenTrailer={(trailer) => setActiveTrailer(trailer)}
               onSwitchToMap={() => setView('map')}
+              onOpenShelf={handleOpenShelf}
               onOpenLightbox={(img) => setLightboxImage(img)}
             />
           )}
@@ -306,6 +412,7 @@ export default function App() {
               onSelectNode={(id) => setSelectedNodeId(id)}
               onOpenTrailer={(trailer) => setActiveTrailer(trailer)}
               onOpenLightbox={(img) => setLightboxImage(img)}
+              onOpenShelf={handleOpenShelf}
             />
           )}
 

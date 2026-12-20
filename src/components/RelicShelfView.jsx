@@ -813,6 +813,7 @@ export default function RelicShelfView({
     };
 
     const onPointerDown = (e) => {
+      if (e.target !== domEl) return;
       if (camTween) camTween.kill();
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       dragState.isDown = true;
@@ -901,6 +902,9 @@ export default function RelicShelfView({
     };
 
     const onPointerUp = (e) => {
+      // Ignorar si el toque no comenzó sobre el lienzo 3D (p.ej. al tocar/hacer scroll en la ficha)
+      if (!activePointers.has(e.pointerId)) return;
+
       const wasMultiTouch = activePointers.size > 1;
       activePointers.delete(e.pointerId);
 
@@ -917,14 +921,14 @@ export default function RelicShelfView({
         const wasMoved = dragState.hasMoved;
         dragState.isDown = false;
         prevPinchDist = 0;
-        if (wasMoved || wasMultiTouch) return;
+        if (wasMoved || wasMultiTouch || e.target !== domEl) return;
 
         const hitId = pickRelic(e.clientX, e.clientY);
         if (hitId) {
           audioEngine.playClick();
           onSelectRelicRef.current(hitId);
         } else if (selectedRelicIdRef.current) {
-          // Pulsar fuera del objeto cuando está en zoom vuelve a la vitrina completa
+          // Pulsar en el fondo vacío de la vitrina vuelve a la vista completa
           audioEngine.playClick();
           onSelectRelicRef.current(null);
         }
@@ -1139,11 +1143,14 @@ export default function RelicShelfView({
         </div>
       )}
 
-      {/* Ficha de inspección cuando el usuario pulsa un objeto de la estantería */}
+      {/* Ficha de inspección cuando el usuario pulsa un objeto de la vitrina */}
       {selectedRelic && (
         <aside
           ref={cardRef}
           aria-label={`Reliquia: ${selectedRelic.name}`}
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerUp={(e) => e.stopPropagation()}
+          onWheel={(e) => e.stopPropagation()}
           className="fixed inset-x-3 bottom-3 z-40 flex max-h-[56vh] flex-col border border-[#c5a059]/35 bg-[#111115]/94 shadow-[0_20px_70px_rgba(0,0,0,0.88)] backdrop-blur-xl sm:inset-x-6 sm:bottom-5 lg:top-22 lg:right-7 lg:bottom-7 lg:left-auto lg:max-h-none lg:w-[440px]"
         >
           {/* Cabecera */}

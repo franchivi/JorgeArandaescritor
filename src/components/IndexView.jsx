@@ -55,7 +55,7 @@ export default function IndexView({
               className="inline-flex cursor-pointer items-center gap-2.5 border border-[#c5a059] bg-[#c5a059]/18 px-5 py-3 text-[10px] font-medium tracking-[0.24em] text-[#e6e2d8] uppercase backdrop-blur-md transition-all hover:bg-[#c5a059] hover:text-[#070709]"
             >
               <Archive strokeWidth={1.4} className="h-4 w-4" />
-              <span>Estantería 3D de Objetos</span>
+              <span>La Vieja Vitrina</span>
             </button>
 
             <button
@@ -243,7 +243,7 @@ export default function IndexView({
                 id="estanteria-3d-heading"
                 className="font-display mt-1 text-2xl tracking-[0.1em] text-[#e6e2d8]"
               >
-                La Vieja Estantería del Tenderete
+                La Vieja Vitrina
               </h2>
               <p className="mt-2 max-w-2xl text-xs leading-relaxed text-[#8a8880]">
                 Recorre en tres dimensiones los estantes del anticuario y pulsa sobre Tosko, Dula,
@@ -262,7 +262,7 @@ export default function IndexView({
               className="inline-flex shrink-0 cursor-pointer items-center gap-2.5 border border-[#c5a059] bg-[#c5a059]/18 px-5 py-3 text-[10px] font-medium tracking-[0.22em] text-[#e6e2d8] uppercase transition-all hover:bg-[#c5a059] hover:text-[#070709]"
             >
               <Archive strokeWidth={1.4} className="h-4 w-4" />
-              <span>Abrir Estantería en 3D</span>
+              <span>Abrir La Vieja Vitrina</span>
             </button>
           </div>
 

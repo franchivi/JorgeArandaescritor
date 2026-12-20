@@ -533,8 +533,8 @@ export const ARCHIVE_NODES = [
     id: 'estanteria-reliquias',
     type: 'shelf',
     code: 'EST-3D // VITRINA DEL ANTICUARIO',
-    title: 'La Estantería de las Reliquias',
-    shortLabel: 'Estantería 3D',
+    title: 'La Vieja Vitrina',
+    shortLabel: 'La Vieja Vitrina',
     subtitle: 'Inspección tridimensional de los 6 objetos misteriosos',
     x: 1100,
     y: 1155,
@@ -545,7 +545,7 @@ export const ARCHIVE_NODES = [
     synopsis:
       'Tras el mostrador de El Tenderete descansa una vieja estantería de madera oscura donde el anticuario custodia las seis piezas originales de ambos volúmenes: Tosko, Dula, Roger, el Cazador de Sueños, el Reloj del Dr. Coleman y la Linterna de los ochenta.',
     excerpt:
-      '«Pulsa sobre cada objeto en la estantería tridimensional para acercar la luz del farol y descubrir la historia que arrastra.»',
+      '«Pulsa sobre cada objeto en La Vieja Vitrina para acercar la luz del farol y descubrir la historia que arrastra.»',
     metadata: [
       { label: 'Objetos custodiados', value: '6 reliquias originales' },
       { label: 'Experiencia', value: 'Escena interactiva 3D (WebGL)' },

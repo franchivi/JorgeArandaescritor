@@ -969,7 +969,7 @@ export default function RelicShelfView({
 
   return (
     <section
-      aria-label="Estantería tridimensional de reliquias"
+      aria-label="La Vieja Vitrina de reliquias"
       className="relative z-20 h-full w-full overflow-hidden select-none"
     >
       {/* Lienzo WebGL 3D de la vieja estantería */}
@@ -982,7 +982,7 @@ export default function RelicShelfView({
             Vitrina Tridimensional · 6 Objetos Catalogados
           </p>
           <h1 className="font-display mt-1 text-lg tracking-[0.14em] text-[#e6e2d8] sm:text-2xl">
-            La Vieja Estantería del Tenderete
+            La Vieja Vitrina
           </h1>
           <p className="font-editorial mt-0.5 text-sm italic text-[#e6e2d8]/75 sm:text-base">
             Pulsa sobre cualquier objeto en los estantes para inspeccionar su historia
@@ -1071,8 +1071,8 @@ export default function RelicShelfView({
                   audioEngine.playClick();
                   onSelectRelic(null);
                 }}
-                title="Alejar cámara y volver a la estantería"
-                aria-label="Volver a la estantería"
+                title="Alejar cámara y volver a La Vieja Vitrina"
+                aria-label="Volver a La Vieja Vitrina"
                 className="ml-1 flex h-7 w-7 cursor-pointer items-center justify-center border border-[#c5a059]/25 text-[#8a8880] transition-colors hover:border-[#c5a059] hover:text-[#e6e2d8]"
               >
                 <X strokeWidth={1.5} className="h-4 w-4" />
@@ -1180,7 +1180,7 @@ export default function RelicShelfView({
               className="flex w-full cursor-pointer items-center justify-center gap-2 border border-[#c5a059]/16 py-2 text-[9px] tracking-[0.24em] text-[#8a8880] uppercase transition-colors hover:border-[#c5a059]/45 hover:text-[#e6e2d8]"
             >
               <RotateCcw strokeWidth={1.4} className="h-3 w-3" />
-              <span>Alejar vista · Volver a la estantería</span>
+              <span>Alejar vista · Volver a La Vieja Vitrina</span>
             </button>
           </div>
         </aside>

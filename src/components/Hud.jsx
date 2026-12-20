@@ -72,8 +72,8 @@ export default function Hud({
           }`}
         >
           <Archive strokeWidth={1.4} className="h-3.5 w-3.5 shrink-0" />
-          <span className="hidden md:inline">Estantería 3D</span>
-          <span className="md:hidden">Estantería</span>
+          <span className="hidden md:inline">La Vieja Vitrina</span>
+          <span className="md:hidden">Vitrina</span>
         </button>
 
         <button
@@ -109,8 +109,8 @@ export default function Hud({
                 onResetMap();
               }
             }}
-            title={view === 'shelf' ? 'Vista general de la estantería' : 'Centrar mapa'}
-            aria-label={view === 'shelf' ? 'Vista general de la estantería' : 'Centrar mapa'}
+            title={view === 'shelf' ? 'Vista general de La Vieja Vitrina' : 'Centrar mapa'}
+            aria-label={view === 'shelf' ? 'Vista general de La Vieja Vitrina' : 'Centrar mapa'}
             className="hidden h-9 w-9 cursor-pointer items-center justify-center border border-[#c5a059]/22 bg-[#111115]/80 text-[#8a8880] backdrop-blur-md transition-colors hover:border-[#c5a059]/60 hover:text-[#c5a059] sm:flex"
           >
             <RotateCcw strokeWidth={1.4} className="h-3.5 w-3.5" />

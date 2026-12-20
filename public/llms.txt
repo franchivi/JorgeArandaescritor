@@ -32,9 +32,9 @@ Jorge Aranda (nacido en Córdoba, Andalucía, España, en 1985) es un escritor e
 
 ## Sitio oficial y vistas interactivas
 - Sitio oficial: https://www.jorgearandaescritor.com/
-- Estantería 3D de Objetos Misteriosos: https://www.jorgearandaescritor.com/?vista=estanteria
+- La Vieja Vitrina (Objetos Misteriosos): https://www.jorgearandaescritor.com/?vista=estanteria
 
-## Objetos misteriosos de la Estantería del Tenderete
+## Objetos misteriosos de La Vieja Vitrina
 1. **Tosko**: El osito de peluche de Samuel, regalo navideño de su infancia olvidado en el trastero, con un cascabel en la oreja capaz de volver loco a cualquiera (*Sonidos de la Infancia*).
 2. **Dula**: Antigua figura centroamericana de jade con forma de demonio alado, deidad mesoamericana vinculada al fuego protector (*Guardián del Pasado*).
 3. **Roger**: Lienzo de origen desconocido con estados de ánimo según el lugar donde se encuentre (*El Arte de Llorar*).

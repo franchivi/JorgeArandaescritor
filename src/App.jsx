@@ -282,11 +282,11 @@ export default function App() {
       if (selectedShelfRelic) {
         url.searchParams.delete('vista');
         url.searchParams.set('reliquia', selectedShelfRelic.id);
-        document.title = `${selectedShelfRelic.name} — Estantería de Reliquias · Jorge Aranda`;
+        document.title = `${selectedShelfRelic.name} — La Vieja Vitrina · Jorge Aranda`;
       } else {
         url.searchParams.delete('reliquia');
         url.searchParams.set('vista', 'estanteria');
-        document.title = 'La Estantería de las Reliquias (3D) — Jorge Aranda';
+        document.title = 'La Vieja Vitrina — Jorge Aranda';
       }
     } else if (selectedNode) {
       url.searchParams.set('nodo', selectedNode.id);

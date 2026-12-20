@@ -283,7 +283,7 @@ export default function DossierPanel({
                 >
                   <span className="flex items-center gap-2.5">
                     <Archive strokeWidth={1.4} className="h-4 w-4" />
-                    Inspeccionar «{matchedShelfObj.name}» en Estantería 3D
+                    Inspeccionar «{matchedShelfObj.name}» en La Vieja Vitrina
                   </span>
                   <ArrowUpRight strokeWidth={1.4} className="h-4 w-4 shrink-0" />
                 </button>
@@ -327,7 +327,7 @@ export default function DossierPanel({
             >
               <span className="flex items-center gap-2.5">
                 <Archive strokeWidth={1.4} className="h-4 w-4" />
-                Entrar a la Estantería 3D
+                Entrar a La Vieja Vitrina
               </span>
               <ArrowUpRight strokeWidth={1.4} className="h-4 w-4" />
             </button>

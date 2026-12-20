@@ -756,6 +756,38 @@ export default function RelicShelfView({
     const pointerSmooth = { x: 0, y: 0, targetX: 0, targetY: 0 };
     let currentHovered = null;
 
+    const activePointers = new Map();
+    let prevPinchDist = 0;
+    let prevPinchMid = { x: 0, y: 0 };
+
+    const getPinchMetrics = () => {
+      const pts = Array.from(activePointers.values());
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      return {
+        dist: Math.hypot(dx, dy),
+        midX: (pts[0].x + pts[1].x) / 2,
+        midY: (pts[0].y + pts[1].y) / 2,
+      };
+    };
+
+    const getPanBounds = (z) => {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
+      const overviewZ = getOverviewCameraZ(w / h);
+      const zoomRatio = THREE.MathUtils.clamp(overviewZ / Math.max(z, 3.2), 1, 4.2);
+      return {
+        maxX: Math.min(5.2, 2.0 + (zoomRatio - 1) * 1.45),
+        maxY: Math.min(3.4, 1.3 + (zoomRatio - 1) * 1.0),
+      };
+    };
+
+    const getMaxZoomOut = () => {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
+      return getOverviewCameraZ(w / h) + 1.2;
+    };
+
     const dragState = {
       isDown: false,
       hasMoved: false,
@@ -781,19 +813,59 @@ export default function RelicShelfView({
     };
 
     const onPointerDown = (e) => {
+      if (camTween) camTween.kill();
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       dragState.isDown = true;
-      dragState.hasMoved = false;
-      dragState.startX = e.clientX;
-      dragState.startY = e.clientY;
-      dragState.lastX = e.clientX;
-      dragState.lastY = e.clientY;
-      updateRaycasterFromEvent(e.clientX, e.clientY);
+
+      if (activePointers.size === 1) {
+        dragState.hasMoved = false;
+        dragState.startX = e.clientX;
+        dragState.startY = e.clientY;
+        dragState.lastX = e.clientX;
+        dragState.lastY = e.clientY;
+        updateRaycasterFromEvent(e.clientX, e.clientY);
+      } else if (activePointers.size === 2) {
+        dragState.hasMoved = true;
+        const { dist, midX, midY } = getPinchMetrics();
+        prevPinchDist = dist;
+        prevPinchMid = { x: midX, y: midY };
+      }
     };
 
     const onPointerMove = (e) => {
+      if (activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+
+      // Zoom con dos dedos (pinch-to-zoom) + desplazamiento simultáneo
+      if (activePointers.size === 2) {
+        const { dist, midX, midY } = getPinchMetrics();
+        if (prevPinchDist > 0 && dist > 0) {
+          const pinchFactor = dist / prevPinchDist;
+          const nextZ = THREE.MathUtils.clamp(
+            camRig.z / pinchFactor,
+            3.35,
+            getMaxZoomOut()
+          );
+          camRig.z = nextZ;
+
+          if (!selectedRelicIdRef.current) {
+            const dx = midX - prevPinchMid.x;
+            const dy = midY - prevPinchMid.y;
+            const panScale = Math.max(0.0045, nextZ * 0.00095);
+            const { maxX, maxY } = getPanBounds(nextZ);
+            camRig.panOffsetX = THREE.MathUtils.clamp(camRig.panOffsetX - dx * panScale, -maxX, maxX);
+            camRig.panOffsetY = THREE.MathUtils.clamp(camRig.panOffsetY + dy * panScale, -maxY, maxY);
+          }
+        }
+        prevPinchDist = dist;
+        prevPinchMid = { x: midX, y: midY };
+        return;
+      }
+
       updateRaycasterFromEvent(e.clientX, e.clientY);
 
-      if (dragState.isDown) {
+      if (dragState.isDown && activePointers.size === 1) {
         const dx = e.clientX - dragState.lastX;
         const dy = e.clientY - dragState.lastY;
         if (
@@ -805,10 +877,12 @@ export default function RelicShelfView({
         dragState.lastX = e.clientX;
         dragState.lastY = e.clientY;
 
-        // Permitir desplazar suavemente la vista general en móvil/escritorio
+        // Permitir desplazar suavemente la vitrina en móvil/escritorio
         if (!selectedRelicIdRef.current) {
-          camRig.panOffsetX = THREE.MathUtils.clamp(camRig.panOffsetX - dx * 0.008, -2.2, 2.2);
-          camRig.panOffsetY = THREE.MathUtils.clamp(camRig.panOffsetY + dy * 0.006, -1.4, 1.4);
+          const panScale = Math.max(0.0045, camRig.z * 0.0009);
+          const { maxX, maxY } = getPanBounds(camRig.z);
+          camRig.panOffsetX = THREE.MathUtils.clamp(camRig.panOffsetX - dx * panScale, -maxX, maxX);
+          camRig.panOffsetY = THREE.MathUtils.clamp(camRig.panOffsetY + dy * panScale, -maxY, maxY);
         }
         return;
       }
@@ -827,20 +901,47 @@ export default function RelicShelfView({
     };
 
     const onPointerUp = (e) => {
-      const wasMoved = dragState.hasMoved;
-      dragState.isDown = false;
-      if (wasMoved) return;
+      const wasMultiTouch = activePointers.size > 1;
+      activePointers.delete(e.pointerId);
 
-      const hitId = pickRelic(e.clientX, e.clientY);
-      if (hitId) {
-        audioEngine.playClick();
-        onSelectRelicRef.current(hitId);
-      } else if (selectedRelicIdRef.current) {
-        // Pulsar fuera del objeto cuando está en zoom vuelve a la estantería completa
-        audioEngine.playClick();
-        onSelectRelicRef.current(null);
+      if (activePointers.size === 1) {
+        // Reanclar dedo restante sin saltos tras soltar uno
+        const [remaining] = activePointers.values();
+        dragState.lastX = remaining.x;
+        dragState.lastY = remaining.y;
+        prevPinchDist = 0;
+        return;
+      }
+
+      if (activePointers.size === 0) {
+        const wasMoved = dragState.hasMoved;
+        dragState.isDown = false;
+        prevPinchDist = 0;
+        if (wasMoved || wasMultiTouch) return;
+
+        const hitId = pickRelic(e.clientX, e.clientY);
+        if (hitId) {
+          audioEngine.playClick();
+          onSelectRelicRef.current(hitId);
+        } else if (selectedRelicIdRef.current) {
+          // Pulsar fuera del objeto cuando está en zoom vuelve a la vitrina completa
+          audioEngine.playClick();
+          onSelectRelicRef.current(null);
+        }
       }
     };
+
+    const onWheel = (e) => {
+      e.preventDefault();
+      if (camTween) camTween.kill();
+      const zoomFactor = e.deltaY < 0 ? 0.9 : 1.11;
+      camRig.z = THREE.MathUtils.clamp(camRig.z * zoomFactor, 3.35, getMaxZoomOut());
+      const { maxX, maxY } = getPanBounds(camRig.z);
+      camRig.panOffsetX = THREE.MathUtils.clamp(camRig.panOffsetX, -maxX, maxX);
+      camRig.panOffsetY = THREE.MathUtils.clamp(camRig.panOffsetY, -maxY, maxY);
+    };
+
+    const preventSafariGesture = (e) => e.preventDefault();
 
     const onResize = () => {
       const w = container.clientWidth || window.innerWidth;
@@ -855,7 +956,11 @@ export default function RelicShelfView({
     domEl.style.cursor = 'grab';
     domEl.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    domEl.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+    domEl.addEventListener('wheel', onWheel, { passive: false });
+    domEl.addEventListener('gesturestart', preventSafariGesture);
+    domEl.addEventListener('gesturechange', preventSafariGesture);
     window.addEventListener('resize', onResize);
 
     const clock = new THREE.Clock();
@@ -936,7 +1041,11 @@ export default function RelicShelfView({
       if (camTween) camTween.kill();
       domEl.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
-      domEl.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+      domEl.removeEventListener('wheel', onWheel);
+      domEl.removeEventListener('gesturestart', preventSafariGesture);
+      domEl.removeEventListener('gesturechange', preventSafariGesture);
       window.removeEventListener('resize', onResize);
 
       disposables.forEach((d) => {

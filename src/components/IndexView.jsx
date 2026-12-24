@@ -89,7 +89,7 @@ export default function IndexView({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
             {books.map((book) => (
               <article
                 key={book.id}
@@ -144,6 +144,11 @@ export default function IndexView({
 
                   {book.stories && book.stories.length > 0 && (
                     <div className="mt-5 space-y-3 border-t border-[#c5a059]/16 pt-4">
+                      {book.storiesSectionTitle && (
+                        <span className="block text-[9px] font-medium tracking-[0.24em] text-[#c5a059] uppercase">
+                          {book.storiesSectionTitle}
+                        </span>
+                      )}
                       {book.stories.map((story) => (
                         <div
                           key={story.title}
@@ -163,7 +168,7 @@ export default function IndexView({
                   {book.gallery && book.gallery.length > 0 && (
                     <div className="mt-5 border-t border-[#c5a059]/16 pt-4">
                       <span className="mb-3 block text-[9px] font-medium tracking-[0.24em] text-[#c5a059] uppercase">
-                        Ilustraciones del volumen
+                        {book.gallerySectionTitle || 'Ilustraciones del volumen'}
                       </span>
                       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
                         {book.gallery.map((item) => (
@@ -194,7 +199,7 @@ export default function IndexView({
                   )}
 
                   {/* Botones de Compra + Ver en Mapa */}
-                  <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                  <div className="mt-6 flex flex-col gap-2.5 sm:flex-row xl:flex-col">
                     {book.purchaseLinks?.[0] && (
                       <a
                         href={book.purchaseLinks[0].url}

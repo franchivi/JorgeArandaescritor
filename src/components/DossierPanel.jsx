@@ -196,7 +196,7 @@ export default function DossierPanel({
         {node.stories && node.stories.length > 0 && (
           <div className="space-y-3 border-t border-[#c5a059]/15 pt-5">
             <h3 className="text-[10px] font-medium tracking-[0.26em] text-[#c5a059] uppercase">
-              Relatos incluidos en este volumen
+              {node.storiesSectionTitle || 'Relatos incluidos en este volumen'}
             </h3>
             <div className="space-y-3">
               {node.stories.map((story) => (
@@ -235,7 +235,7 @@ export default function DossierPanel({
         {node.gallery && node.gallery.length > 0 && (
           <div className="space-y-3 border-t border-[#c5a059]/15 pt-5">
             <h3 className="text-[10px] font-medium tracking-[0.26em] text-[#c5a059] uppercase">
-              Ilustraciones del volumen
+              {node.gallerySectionTitle || 'Ilustraciones del volumen'}
             </h3>
             <div className="grid grid-cols-2 gap-2.5">
               {node.gallery.map((item) => (

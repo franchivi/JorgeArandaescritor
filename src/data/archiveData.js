@@ -65,7 +65,7 @@ export const ARCHIVE_NODES = [
       '«El tendero no suele repetir sus normas dos veces. Si cruzas el umbral y aceptas el trato, el objeto ya te pertenece… aunque pronto descubrirás que la posesión funciona en ambos sentidos.»',
     metadata: [
       { label: 'Naturaleza', value: 'Antología conectada de terror y misterio' },
-      { label: 'Volúmenes', value: '2 obras catalogadas' },
+      { label: 'Volúmenes', value: '3 obras catalogadas' },
       { label: 'Reliquias activas', value: '6 expedientes abiertos' },
       { label: 'Estado del archivo', value: 'En expansión' },
     ],
@@ -232,6 +232,84 @@ export const ARCHIVE_NODES = [
       {
         label: 'Comprar en Amazon',
         url: 'https://amzn.eu/d/05aMVOQA',
+        primary: true,
+      },
+      {
+        label: 'Consultar disponibilidad',
+        url: 'https://www.instagram.com/jorgearanda_escritor/',
+        primary: false,
+      },
+    ],
+  },
+  {
+    id: 'libro-parque-pesadillas',
+    type: 'book',
+    code: 'LIB-003 // COLOREAR ADULTOS',
+    title: 'Parque de las Pesadillas: Cuaderno para colorear',
+    shortLabel: 'Parque de las Pesadillas',
+    subtitle: 'Atracciones de terror · 52 ilustraciones originales para adultos',
+    x: 1100,
+    y: 355,
+    cover: '/images/portada-parque-pesadillas.jpg',
+    coverPosition: '50% 48%',
+    coverMotif: 'frame',
+    year: 'Edición Especial',
+    badge: 'COLOREAR ADULTOS',
+    warning: 'EN EL PARQUE DE LAS PESADILLAS, NADIE TE GARANTIZA QUE CONSIGAS SALIR',
+    synopsis:
+      '¿Te atreves a cruzar sus puertas? Olvida todo lo que sabes sobre los parques de atracciones. Aquí las risas esconden algo más oscuro, las luces iluminan pesadillas y cada rincón guarda un secreto que quizá nunca debió salir a la luz.\n\nUn inquietante viaje inspirado en el cine de terror clásico y de los años 80 con 52 ilustraciones originales repletas de detalles, criaturas perturbadoras, payasos siniestros y atracciones malditas —como el Carrusel de las Almas, la Noria de los Condenados o la Casa de los Reflejos Malditos— diseñadas para que los amantes del terror den vida a sus propias pesadillas a través del color.',
+    storiesSectionTitle: 'Atracciones y láminas de muestra (de 52 dibujos)',
+    stories: [
+      {
+        part: 'I',
+        title: 'La Tómbola de las Muñecas Vudú',
+        summary:
+          '«¡Gira la ruleta y llévate tu muñeca vudú!» Un siniestro feriante aguarda entre velas, calaveras y muñecos cosidos donde cada alfiler sella una suerte.',
+      },
+      {
+        part: 'II',
+        title: 'La Nube de la Pesadilla',
+        summary:
+          'Una atracción giratoria donde el pánico queda suspendido en las alturas mientras, a pie de pista, los operarios limpian sin perder la sonrisa los restos del viaje anterior.',
+      },
+      {
+        part: 'III',
+        title: 'La Catarata del Kraken',
+        summary:
+          'Una caída vertiginosa en barca directa hacia las fauces y tentáculos de un coloso abisal que acecha bajo la espuma.',
+      },
+    ],
+    gallerySectionTitle: 'Láminas de ejemplo para colorear',
+    gallery: [
+      {
+        src: '/images/colorear-tombola-vudu.jpg',
+        caption: 'Lámina — La Tómbola de las Muñecas Vudú',
+      },
+      {
+        src: '/images/colorear-nube-pesadilla.jpg',
+        caption: 'Lámina — La Nube de la Pesadilla',
+      },
+      {
+        src: '/images/colorear-catarata-kraken.jpg',
+        caption: 'Lámina — La Catarata del Kraken',
+      },
+      {
+        src: '/images/portada-parque-pesadillas.jpg',
+        caption: 'Portada oficial — Parque de las Pesadillas',
+      },
+    ],
+    excerpt:
+      '«Las luces están encendidas. La música ha comenzado. Las puertas están abiertas… En el Parque de las Pesadillas, nadie te garantiza que consigas salir.»',
+    metadata: [
+      { label: 'Género', value: 'Terror Ochentero / Colorear Adultos' },
+      { label: 'Contenido', value: '52 ilustraciones originales (106 págs.)' },
+      { label: 'Formato', value: 'Tapa blanda gran formato (21,6 × 27,9 cm)' },
+      { label: 'ISBN-13', value: '979-8154038710' },
+    ],
+    purchaseLinks: [
+      {
+        label: 'Comprar en Amazon',
+        url: 'https://www.amazon.es/dp/B0HX1N7MMS',
         primary: true,
       },
       {
@@ -489,8 +567,8 @@ export const ARCHIVE_NODES = [
     title: 'Voces de los Lectores',
     shortLabel: 'Reseñas Amazon',
     subtitle: 'Valoraciones verificadas · Libro I y Libro II (5,0 ★)',
-    x: 920,
-    y: 235,
+    x: 815,
+    y: 205,
     cover: null,
     coverMotif: 'star',
     rating: {
@@ -516,8 +594,8 @@ export const ARCHIVE_NODES = [
     title: 'Libro de Firmas del Tenderete',
     shortLabel: 'Libro de Firmas',
     subtitle: 'Registro público de lectores y visitantes',
-    x: 1280,
-    y: 235,
+    x: 1385,
+    y: 205,
     cover: null,
     coverMotif: 'author',
     synopsis:
@@ -554,9 +632,10 @@ export const ARCHIVE_NODES = [
 ];
 
 export const ARCHIVE_CONNECTIONS = [
-  // Autor (Centro) <-> Libros, Universo, Proyección, Reseñas, Firmas y Estantería 3D
+  // Autor (Centro) <-> Libros, Universo, Proyección, Reseñas, Firmas y Vitrina
   { from: 'autor-jorge-aranda', to: 'libro-tenderete', primary: true },
   { from: 'autor-jorge-aranda', to: 'libro-objetos-perdidos', primary: true },
+  { from: 'autor-jorge-aranda', to: 'libro-parque-pesadillas', primary: true },
   { from: 'autor-jorge-aranda', to: 'media-booktrailers', primary: true },
   { from: 'autor-jorge-aranda', to: 'tenderete-hub', primary: true },
   { from: 'autor-jorge-aranda', to: 'resenas-amazon', primary: true },
@@ -574,6 +653,8 @@ export const ARCHIVE_CONNECTIONS = [
   { from: 'libro-objetos-perdidos', to: 'reliquia-linterna-leo', primary: false },
 
   // Hilos sutiles transversales (estilo dark.netflix.io)
+  { from: 'libro-tenderete', to: 'libro-parque-pesadillas', subtle: true },
+  { from: 'libro-objetos-perdidos', to: 'libro-parque-pesadillas', subtle: true },
   { from: 'libro-tenderete', to: 'media-booktrailers', subtle: true },
   { from: 'libro-tenderete', to: 'resenas-amazon', subtle: true },
   { from: 'libro-objetos-perdidos', to: 'tenderete-hub', subtle: true },

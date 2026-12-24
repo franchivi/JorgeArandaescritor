@@ -221,6 +221,9 @@ export default function GuestbookSection({ compact = false }) {
               <option value="Relatos Oscuros: Sección de Objetos Perdidos">
                 Relatos Oscuros: Sección de Objetos Perdidos
               </option>
+              <option value="Parque de las Pesadillas: Cuaderno para colorear">
+                Parque de las Pesadillas: Cuaderno para colorear
+              </option>
               <option value="El Tenderete de las Reliquias (General)">
                 El Tenderete de las Reliquias (General)
               </option>

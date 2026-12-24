@@ -41,6 +41,7 @@ export default function TrailerModal({ trailer, onClose }) {
 
   const hasEmbed = Boolean(trailer.embedUrl);
   const hasLocal = Boolean(trailer.localVideoUrl);
+  const isVertical = Boolean(trailer.isVertical);
 
   return (
     <div
@@ -58,7 +59,9 @@ export default function TrailerModal({ trailer, onClose }) {
     >
       <div
         ref={boxRef}
-        className="relative w-full max-w-4xl border border-[#c5a059]/30 bg-[#111115] shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
+        className={`relative w-full border border-[#c5a059]/30 bg-[#111115] shadow-[0_30px_90px_rgba(0,0,0,0.85)] ${
+          isVertical ? 'max-w-[430px]' : 'max-w-4xl'
+        }`}
       >
         {/* Cabecera */}
         <div className="flex items-center justify-between border-b border-[#c5a059]/18 px-5 py-4">
@@ -87,8 +90,12 @@ export default function TrailerModal({ trailer, onClose }) {
           </button>
         </div>
 
-        {/* Área de vídeo 16:9 */}
-        <div className="relative aspect-video w-full bg-[#070709]">
+        {/* Área de vídeo (16:9 horizontal o 9:16 vertical) */}
+        <div
+          className={`relative w-full bg-[#070709] ${
+            isVertical ? 'mx-auto aspect-[9/16] max-h-[72vh]' : 'aspect-video'
+          }`}
+        >
           {hasEmbed ? (
             <iframe
               src={trailer.embedUrl}

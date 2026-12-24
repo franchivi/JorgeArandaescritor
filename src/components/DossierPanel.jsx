@@ -410,6 +410,28 @@ export default function DossierPanel({
                 <ExternalLink strokeWidth={1.4} className="h-3.5 w-3.5 opacity-75" />
               </a>
             ))}
+            {(() => {
+              const mediaNode = getNodeById('media-booktrailers');
+              const bookTrailer = mediaNode?.trailers?.find((t) => t.bookId === node.id);
+              if (!bookTrailer) return null;
+              return (
+                <button
+                  type="button"
+                  onMouseEnter={() => audioEngine.playHover()}
+                  onClick={() => {
+                    audioEngine.playClick();
+                    onOpenTrailer?.(bookTrailer);
+                  }}
+                  className="flex w-full cursor-pointer items-center justify-between border border-[#c5a059]/45 bg-[#141318]/90 px-4 py-3 text-[10px] font-medium tracking-[0.22em] text-[#c5a059] uppercase transition-all hover:bg-[#c5a059] hover:text-[#070709]"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Play strokeWidth={1.5} className="h-3.5 w-3.5" />
+                    Ver Booktrailer oficial
+                  </span>
+                  <span className="text-[9px] opacity-80">{bookTrailer.duration}</span>
+                </button>
+              );
+            })()}
           </div>
         )}
 

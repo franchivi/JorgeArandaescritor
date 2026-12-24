@@ -215,6 +215,25 @@ export default function IndexView({
                       </a>
                     )}
 
+                    {(() => {
+                      const bookTrailer = mediaNode?.trailers?.find((t) => t.bookId === book.id);
+                      if (!bookTrailer) return null;
+                      return (
+                        <button
+                          type="button"
+                          onMouseEnter={() => audioEngine.playHover()}
+                          onClick={() => {
+                            audioEngine.playClick();
+                            onOpenTrailer(bookTrailer);
+                          }}
+                          className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[#c5a059]/45 bg-[#141318]/90 px-4 py-3 text-[10px] font-medium tracking-[0.22em] text-[#c5a059] uppercase transition-all hover:bg-[#c5a059] hover:text-[#070709]"
+                        >
+                          <Play strokeWidth={1.4} className="h-3.5 w-3.5" />
+                          <span>Ver Booktrailer</span>
+                        </button>
+                      );
+                    })()}
+
                     <button
                       type="button"
                       onMouseEnter={() => audioEngine.playHover()}
@@ -391,7 +410,7 @@ export default function IndexView({
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {mediaNode.trailers.map((trailer) => (
                 <button
                   key={trailer.id}

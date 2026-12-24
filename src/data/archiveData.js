@@ -489,14 +489,26 @@ export const ARCHIVE_NODES = [
     cover: null,
     coverMotif: 'reel',
     synopsis:
-      'Adéntrate en la atmósfera sonora y visual de los libros de Jorge Aranda. Piezas breves diseñadas para abrir la puerta a El Tenderete de las Reliquias y la Sección de Objetos Perdidos antes de pasar la primera página.',
+      'Adéntrate en la atmósfera sonora y visual de los libros de Jorge Aranda. Piezas breves diseñadas para abrir la puerta a El Tenderete de las Reliquias, la Sección de Objetos Perdidos y el Parque de las Pesadillas antes de pasar la primera página.',
     excerpt:
       '«Se recomienda visualizar las proyecciones con auriculares y luz tenue.»',
     metadata: [
       { label: 'Formato', value: 'Proyección HD · Audio inmersivo' },
-      { label: 'Piezas', value: '2 booktrailers preparados' },
+      { label: 'Piezas', value: '3 booktrailers disponibles' },
     ],
     trailers: [
+      {
+        id: 'trailer-parque-pesadillas',
+        title: 'Booktrailer — Parque de las Pesadillas: Cuaderno para colorear',
+        duration: 'BOOKTRAILER III',
+        description:
+          '¿Te atreves a entrar? Las luces de la feria se encienden y las 52 atracciones malditas cobran vida entre las páginas.',
+        embedUrl: '',
+        localVideoUrl: '/videos/trailer-parque-pesadillas.mp4',
+        poster: '/images/portada-parque-pesadillas.jpg',
+        isVertical: true,
+        bookId: 'libro-parque-pesadillas',
+      },
       {
         id: 'trailer-tenderete',
         title: 'Booktrailer — Relatos Oscuros del Tenderete de las Reliquias',
@@ -655,6 +667,7 @@ export const ARCHIVE_CONNECTIONS = [
   // Hilos sutiles transversales (estilo dark.netflix.io)
   { from: 'libro-tenderete', to: 'libro-parque-pesadillas', subtle: true },
   { from: 'libro-objetos-perdidos', to: 'libro-parque-pesadillas', subtle: true },
+  { from: 'libro-parque-pesadillas', to: 'media-booktrailers', subtle: true },
   { from: 'libro-tenderete', to: 'media-booktrailers', subtle: true },
   { from: 'libro-tenderete', to: 'resenas-amazon', subtle: true },
   { from: 'libro-objetos-perdidos', to: 'tenderete-hub', subtle: true },
